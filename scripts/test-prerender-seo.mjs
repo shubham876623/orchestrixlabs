@@ -84,13 +84,25 @@ async function main() {
 
     if (!/<title[^>]*>[\s\S]*?<\/title>/i.test(html)) fail(`${page.path}: missing title`)
     if (!/<link[^>]*rel=["']canonical["']/i.test(html)) fail(`${page.path}: missing canonical`)
-    if (countMatches(html, /<h1[\s>]/gi) < 1) fail(`${page.path}: missing H1`)
-    if (!html.includes(escapeSnippet(page.h1))) fail(`${page.path}: H1 text not in initial HTML`)
+    if (countMatches(html, /<h1[\s>]/gi) !== 1) fail(`${page.path}: expected exactly 1 H1`)
+    const isSsr = html.includes('data-ssr="true"')
+    if (isSsr) {
+      // Full server-rendered page: real content must be in the initial HTML for crawlers
+      const words = html
+        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<[^>]+>/g, ' ')
+        .split(/\s+/)
+        .filter(Boolean).length
+      if (words < 150) fail(`${page.path}: only ${words} words in initial HTML (SSR content missing?)`)
+    } else if (!html.includes(escapeSnippet(page.h1))) {
+      fail(`${page.path}: H1 text not in initial HTML (text-shell fallback)`)
+    }
     if (!html.includes(`data-prerender-path="${page.path}"`)) {
       fail(`${page.path}: missing prerender path marker`)
     }
     // Ensure homepage H1 is not stamped onto other routes
-    if (page.path !== '/') {
+    if (page.path !== '/' && !isSsr) {
       const homeH1 = seoMod.PUBLIC_SEO_PAGES[0].h1
       if (html.includes(escapeSnippet(homeH1))) {
         fail(`${page.path}: contains homepage H1 fallback (must be route-specific)`)

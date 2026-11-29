@@ -26,6 +26,14 @@ const vite = spawnSync(process.execPath, [viteCli, 'build'], {
 })
 if ((vite.status ?? 1) !== 0) process.exit(vite.status ?? 1)
 
+// Server bundle for build-time rendering of public routes (consumed by prerender-routes.mjs)
+const ssr = spawnSync(
+  process.execPath,
+  [viteCli, 'build', '--ssr', 'src/entry-server.jsx', '--outDir', 'dist-ssr', '--emptyOutDir'],
+  { cwd: root, env, stdio: 'inherit', shell: false }
+)
+if ((ssr.status ?? 1) !== 0) process.exit(ssr.status ?? 1)
+
 const prerender = spawnSync(process.execPath, [prerenderScript], {
   cwd: root,
   env,

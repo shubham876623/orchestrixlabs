@@ -14,6 +14,10 @@ export default defineConfig(() => {
 
   return {
     plugins: [react()],
+    // Build-time SSR (src/entry-server.jsx): bundle CJS-only packages so Node ESM can import them
+    ssr: {
+      noExternal: ['react-helmet-async', 'react-icons', 'framer-motion', 'react-intersection-observer'],
+    },
     define: {
       'import.meta.env.VITE_PORTFOLIO_MODE': JSON.stringify(portfolioMode),
     },

@@ -1,15 +1,22 @@
 /**
  * Post-Vite build: emit route-specific static HTML for public indexable pages.
  * Uses seoPages.js + publication-approved case studies (no Puppeteer / no dashboard).
+ * Each page gets the real React markup from the SSR bundle (dist-ssr/entry-server.js),
+ * which main.jsx hydrates. The untouched template is kept as dist/app-shell.html for
+ * the SPA catch-all rewrite (dashboard, unknown routes), so those never hydrate
+ * another page's markup.
  * Vercel serves these files before the SPA catch-all rewrite.
  */
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
+process.env.NODE_ENV = 'production'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const distDir = join(root, 'dist')
 const indexPath = join(distDir, 'index.html')
+const shellPath = join(distDir, 'app-shell.html')
+const ssrEntry = join(root, 'dist-ssr', 'entry-server.js')
 
 function escapeHtml(value) {
   return String(value)
@@ -88,7 +95,14 @@ function injectRootShell(html, { h1, lead, path }) {
   )
 }
 
-function applyPageSeo(html, page, siteUrl) {
+function injectSsrMarkup(html, markup, path) {
+  return html.replace(
+    /<div id="root"><\/div>/i,
+    () => `<div id="root" data-ssr="true" data-prerender-path="${escapeHtml(path)}">${markup}</div>`
+  )
+}
+
+function applyPageSeo(html, page, siteUrl, markup) {
   const fullTitle = absoluteTitle(page.title)
   const fullUrl = `${siteUrl}${page.path === '/' ? '/' : page.path}`
   const image = page.image || `${siteUrl}/og-image.jpg`
@@ -106,7 +120,7 @@ function applyPageSeo(html, page, siteUrl) {
   out = replaceOrInsertMeta(out, { attr: 'name', key: 'twitter:title', content: fullTitle })
   out = replaceOrInsertMeta(out, { attr: 'name', key: 'twitter:description', content: page.description })
   out = replaceOrInsertMeta(out, { attr: 'name', key: 'twitter:image', content: image })
-  out = injectRootShell(out, page)
+  out = markup ? injectSsrMarkup(out, markup, page.path) : injectRootShell(out, page)
   return out
 }
 
@@ -140,19 +154,35 @@ async function main() {
     process.exit(1)
   }
 
-  const template = readFileSync(indexPath, 'utf8')
+  const template = existsSync(shellPath) ? readFileSync(shellPath, 'utf8') : readFileSync(indexPath, 'utf8')
+  writeFileSync(shellPath, template, 'utf8')
   const { siteUrl, pages } = await loadPages()
 
+  if (!existsSync(ssrEntry)) {
+    console.error('prerender-routes: dist-ssr/entry-server.js missing — run the SSR build first')
+    process.exit(1)
+  }
+  const { render } = await import(pathToFileURL(ssrEntry).href)
+
   let written = 0
+  let fallbacks = 0
   for (const page of pages) {
-    const html = applyPageSeo(template, page, siteUrl)
+    let markup = null
+    try {
+      markup = await render(page.path)
+    } catch (err) {
+      fallbacks += 1
+      console.warn(`prerender-routes: SSR failed for ${page.path}, using text shell:`, err.message)
+    }
+    const html = applyPageSeo(template, page, siteUrl, markup)
     const outPath = outputPathForRoute(page.path)
     mkdirSync(dirname(outPath), { recursive: true })
     writeFileSync(outPath, html, 'utf8')
     written += 1
   }
 
-  console.log(`prerender-routes: wrote ${written} HTML files (static + case studies)`)
+  console.log(`prerender-routes: wrote ${written} HTML files (static + case studies), ${fallbacks} text-shell fallbacks`)
+  if (fallbacks > 0 && process.env.PRERENDER_STRICT === '1') process.exit(1)
 }
 
 main().catch((err) => {
