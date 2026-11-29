@@ -13,6 +13,7 @@ const homePageImport = () => import('./pages/Home')
 const homePagePromise = homePageImport()
 const Home = lazy(() => homePagePromise)
 const Services = lazy(() => import('./pages/Services'))
+const ServicePage = lazy(() => import('./pages/ServicePage'))
 const Portfolio = lazy(() => import('./pages/Portfolio'))
 const PortfolioCaseStudy = lazy(() => import('./pages/PortfolioCaseStudy'))
 const PortfolioWorkHistory = lazy(() => import('./pages/PortfolioWorkHistory'))
@@ -58,6 +59,7 @@ function AppInner() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/services/:slug" element={<ServicePage />} />
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/portfolio/:slug" element={<PortfolioCaseStudy />} />
             <Route path="/work-history" element={<PortfolioWorkHistory />} />

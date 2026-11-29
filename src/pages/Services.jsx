@@ -4,14 +4,7 @@ import SEOHead from '../components/SEOHead'
 import api from '../lib/axios'
 import { services, process } from '../data/services'
 import { getSeoPage } from '../lib/seoPages'
-
-const SERVICE_PORTFOLIO_LINKS = {
-  voice: '/portfolio?category=Voice%20AI',
-  brain: '/portfolio?category=AI%20Agents',
-  code: '/portfolio?category=Full-Stack%20Development',
-  globe: '/portfolio?category=Data%20%26%20Analytics',
-  workflow: '/portfolio?category=Automation',
-}
+import { servicePathFor } from '../data/servicePages'
 
 const fallbackFaq = [
   { question: 'How long does a typical project take?', answer: 'Depends on scope — automation bots take 1–2 weeks, voice AI systems 2–4 weeks, full-stack platforms 4–8 weeks. You\'ll get a detailed estimate before we start.' },
@@ -67,12 +60,12 @@ export default function Services() {
             <article key={svc.id} id={svc.id} className="border-t border-border py-12">
               <div className="grid grid-cols-1 lg:grid-cols-[16rem_1fr] gap-10">
                 <div>
-                  <h2 className="text-navy-primary font-semibold text-xl mb-6">{svc.title}</h2>
+                  <h2 className="text-navy-primary font-medium text-xl mb-6">
+                    <Link to={servicePathFor(svc.id)} className="hover:text-cyan-hover">{svc.title}</Link>
+                  </h2>
                   <div className="flex flex-col gap-3">
-                    <Link to="/contact" className="btn-primary text-sm">Start a conversation</Link>
-                    <Link to={SERVICE_PORTFOLIO_LINKS[svc.icon] || '/portfolio'} className="btn-secondary text-sm">
-                      View case studies
-                    </Link>
+                    <Link to={servicePathFor(svc.id)} className="btn-primary text-sm">Details and case studies</Link>
+                    <Link to="/contact" className="btn-secondary text-sm">Start a conversation</Link>
                   </div>
                 </div>
 

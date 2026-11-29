@@ -99,22 +99,22 @@ export const services = [
 export const process = [
   {
     step: '01',
-    title: 'Discovery Call',
+    title: 'Discovery call',
     description: 'We understand your goals, requirements, and constraints. You get a clear project breakdown and timeline — no surprises.',
   },
   {
     step: '02',
-    title: 'Architecture & Planning',
+    title: 'Architecture and planning',
     description: 'We design the technical architecture, select the right stack, and break the project into clear, deliverable milestones.',
   },
   {
     step: '03',
-    title: 'Build & Iterate',
+    title: 'Build and iterate',
     description: 'We build fast and show progress regularly. You get working demos at each milestone, with feedback loops baked in.',
   },
   {
     step: '04',
-    title: 'Deploy & Support',
+    title: 'Deploy and support',
     description: 'We deploy to production with proper monitoring, SSL, and documentation. Post-launch support is always available.',
   },
 ]

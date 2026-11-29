@@ -10,6 +10,7 @@ import WhoItsFor from '../components/home/WhoItsFor'
 import FounderSection from '../components/home/FounderSection'
 import CallTrace from '../components/home/CallTrace'
 import { services } from '../data/services'
+import { servicePathFor } from '../data/servicePages'
 import { FAQ, SITE, SOCIAL, STATS } from '../lib/site'
 import { getSeoPage } from '../lib/seoPages'
 import { getHomepageFeaturedProjects } from '../data/publishedProjects'
@@ -83,7 +84,7 @@ function ServicesPreview() {
           {services.map((svc) => (
             <li key={svc.id} className="border-t border-border">
               <Link
-                to="/services"
+                to={servicePathFor(svc.id)}
                 className="group grid gap-2 py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 md:grid-cols-[18rem_1fr_auto] md:items-baseline md:gap-8"
               >
                 <h3 className="text-lg font-semibold text-navy-primary group-hover:text-cyan-accent">{svc.title}</h3>

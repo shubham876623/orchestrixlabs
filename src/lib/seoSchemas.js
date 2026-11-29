@@ -128,3 +128,18 @@ export function breadcrumbSchema(items) {
     })),
   }
 }
+
+/** One Service per /services/<slug> page, provided by the organization. */
+export function serviceSchema(page) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${SITE.url}/services/${page.slug}#service`,
+    name: page.name,
+    serviceType: page.title,
+    description: page.description,
+    url: `${SITE.url}/services/${page.slug}`,
+    provider: { '@id': `${SITE.url}/#organization` },
+    areaServed: { '@type': 'Place', name: 'Worldwide' },
+  }
+}

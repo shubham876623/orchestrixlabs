@@ -16,11 +16,11 @@ const footerLinks = {
     { name: 'Privacy Policy', path: '/privacy-policy' },
   ],
   Services: [
-    { name: 'Voice AI & Chatbots', path: '/services#voice-ai' },
-    { name: 'Machine Learning & AI', path: '/services#ml-ai' },
-    { name: 'Full-Stack Development', path: '/services#fullstack' },
-    { name: 'Web Scraping & Automation', path: '/services#scraping' },
-    { name: 'Workflow Automation', path: '/services#automation' },
+    { name: 'Voice AI & Chatbots', path: '/services/voice-ai-agents' },
+    { name: 'Machine Learning & AI', path: '/services/ai-agents-rag' },
+    { name: 'Full-Stack Development', path: '/services/full-stack-development' },
+    { name: 'Web Scraping & Automation', path: '/services/web-scraping-data-pipelines' },
+    { name: 'Workflow Automation', path: '/services/workflow-automation' },
   ],
 }
 

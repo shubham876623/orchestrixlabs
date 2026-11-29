@@ -4,6 +4,7 @@
  * Do not include /dashboard or other private/noindex routes here.
  */
 import { SITE } from './site.js'
+import { SERVICE_PAGES } from '../data/servicePages.js'
 
 export const HOME_META_DESCRIPTION =
   'Orchestrix Labs builds AI agents, automation, and custom software for real-world operations—voice AI, integrations, and full-stack delivery.'
@@ -91,6 +92,17 @@ export const PUBLIC_SEO_PAGES = [
       'This Privacy Policy explains how Orchestrix Labs handles personal information from website visits, enquiries, Meta lead forms, and client engagements.',
   },
 ]
+
+/** /services/<slug> pages, built from data/servicePages.js */
+export const SERVICE_SEO_PAGES = SERVICE_PAGES.map((p) => ({
+  path: `/services/${p.slug}`,
+  title: p.title,
+  description: p.description,
+  h1: p.h1,
+  lead: p.lead,
+}))
+
+PUBLIC_SEO_PAGES.push(...SERVICE_SEO_PAGES)
 
 const byPath = new Map(PUBLIC_SEO_PAGES.map((page) => [page.path, page]))
 

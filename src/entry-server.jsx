@@ -9,7 +9,9 @@ import { HelmetProvider } from 'react-helmet-async'
 import { Writable } from 'node:stream'
 import App from './App'
 
+/** Resolves { html, head }: head holds the page's JSON-LD script tags from SEOHead. */
 export function render(url) {
+  const helmetContext = {}
   return new Promise((resolve, reject) => {
     let html = ''
     const sink = new Writable({
@@ -18,13 +20,18 @@ export function render(url) {
         cb()
       },
       final(cb) {
-        resolve(html)
+        const { helmet } = helmetContext
+        // SEOHead uses prioritizeSeoTags, which files JSON-LD under `priority`; keep only
+        // those scripts (title/meta/canonical are written by prerender-routes from seoPages).
+        const tags = helmet ? `${helmet.priority.toString()}${helmet.script.toString()}` : ''
+        const jsonLd = tags.match(/<script[^>]*application\/ld\+json[^>]*>[\s\S]*?<\/script>/g) || []
+        resolve({ html, head: jsonLd.join('\n    ') })
         cb()
       },
     })
 
     const { pipe, abort } = renderToPipeableStream(
-      <HelmetProvider context={{}}>
+      <HelmetProvider context={helmetContext}>
         <StaticRouter location={url}>
           <App />
         </StaticRouter>

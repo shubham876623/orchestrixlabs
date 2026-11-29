@@ -17,11 +17,11 @@
 
 ## Services
 
-1. **Voice AI & Conversational Agents** — Twilio, Retell.ai, SynthFlow, GPT-4 powered voice bots for restaurants, healthcare, and customer support
-2. **Machine Learning & AI** — RAG systems, LangChain, computer vision, multi-agent orchestration, custom ML models
-3. **Full-Stack Development** — Django, FastAPI, React, PostgreSQL, REST APIs, real-time systems
-4. **Web Scraping & Data Automation** — Selenium, Playwright, Scrapy, ETL pipelines, CAPTCHA handling
-5. **Workflow Automation** — n8n, Zapier, custom Python automation, form filling, business process automation
+1. **Voice AI agents and chatbots** — Twilio, Retell.ai, SynthFlow; lead qualification, ordering, booking, CRM logging: https://orchestrixlabs.com/services/voice-ai-agents
+2. **AI agents and RAG assistants** — RAG with LangChain and FAISS, multi-agent routing, computer vision, custom models: https://orchestrixlabs.com/services/ai-agents-rag
+3. **Full-stack web development** — Django, FastAPI, Flask, React, PostgreSQL, SaaS platforms, legacy rewrites: https://orchestrixlabs.com/services/full-stack-development
+4. **Web scraping and data pipelines** — Scrapy, Playwright, Selenium, scheduled ETL, structured delivery: https://orchestrixlabs.com/services/web-scraping-data-pipelines
+5. **Workflow automation and CRM integration** — n8n, Zapier, custom Python, HubSpot, GoHighLevel: https://orchestrixlabs.com/services/workflow-automation
 
 ## Tech Stack
 
@@ -34,7 +34,7 @@ Python, Django, FastAPI, Flask, React, Vite, Tailwind CSS, OpenAI GPT-4, LangCha
 - Production-first delivery — not demos, real deployed systems
 - 24-hour response time on all inquiries
 - Transparent communication with weekly updates and clear milestones
-- Post-launch support included on every project
+- Post-launch support window included on most projects
 
 ## Pages
 

@@ -102,7 +102,13 @@ function injectSsrMarkup(html, markup, path) {
   )
 }
 
-function applyPageSeo(html, page, siteUrl, markup) {
+function injectHeadScripts(html, scripts) {
+  if (!scripts) return html
+  return html.replace(/<\/head>/i, () => `    ${scripts}
+  </head>`)
+}
+
+function applyPageSeo(html, page, siteUrl, markup, headScripts) {
   const fullTitle = absoluteTitle(page.title)
   const fullUrl = `${siteUrl}${page.path === '/' ? '/' : page.path}`
   const image = page.image || `${siteUrl}/og-image.jpg`
@@ -121,6 +127,7 @@ function applyPageSeo(html, page, siteUrl, markup) {
   out = replaceOrInsertMeta(out, { attr: 'name', key: 'twitter:description', content: page.description })
   out = replaceOrInsertMeta(out, { attr: 'name', key: 'twitter:image', content: image })
   out = markup ? injectSsrMarkup(out, markup, page.path) : injectRootShell(out, page)
+  out = injectHeadScripts(out, headScripts)
   return out
 }
 
@@ -168,13 +175,16 @@ async function main() {
   let fallbacks = 0
   for (const page of pages) {
     let markup = null
+    let headScripts = ''
     try {
-      markup = await render(page.path)
+      const rendered = await render(page.path)
+      markup = rendered.html
+      headScripts = rendered.head
     } catch (err) {
       fallbacks += 1
       console.warn(`prerender-routes: SSR failed for ${page.path}, using text shell:`, err.message)
     }
-    const html = applyPageSeo(template, page, siteUrl, markup)
+    const html = applyPageSeo(template, page, siteUrl, markup, headScripts)
     const outPath = outputPathForRoute(page.path)
     mkdirSync(dirname(outPath), { recursive: true })
     writeFileSync(outPath, html, 'utf8')

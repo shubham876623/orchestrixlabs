@@ -3,6 +3,7 @@
  * Only publication-approved projects are indexed (same source as the Portfolio page).
  */
 import { services } from '../data/services.js'
+import { servicePathFor, SERVICE_PAGES } from '../data/servicePages.js'
 import { getVisiblePublishedProjects } from '../data/publishedProjects.js'
 
 const PAGES = [
@@ -33,9 +34,13 @@ export function buildIndex() {
     entries.push({
       kind: 'Service',
       title: s.title,
-      path: '/services',
+      path: servicePathFor(s.id),
       hint: s.tagline || '',
-      haystack: normalize([s.title, s.tagline, s.description, ...(s.features || []), ...(s.tools || [])].join(' ')),
+      haystack: normalize([
+        s.title, s.tagline, s.description, ...(s.features || []), ...(s.tools || []),
+        ...((SERVICE_PAGES.find((p) => p.serviceId === s.id) || {}).builds || []),
+        (SERVICE_PAGES.find((p) => p.serviceId === s.id) || {}).h1 || '',
+      ].join(' ')),
     })
   }
   for (const p of getVisiblePublishedProjects()) {

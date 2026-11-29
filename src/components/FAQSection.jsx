@@ -18,9 +18,7 @@ function FaqItem({ item, open, onToggle }) {
           aria-hidden="true"
         />
       </button>
-      {open && (
-        <p className="pb-5 text-sm leading-relaxed text-navy-body">{item.a}</p>
-      )}
+      <p hidden={!open} className="pb-5 text-sm leading-relaxed text-navy-body">{item.a}</p>
     </li>
   )
 }
