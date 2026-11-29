@@ -3,6 +3,7 @@ import { useEffect, lazy, Suspense } from 'react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import AnalyticsConsentBanner from './components/AnalyticsConsentBanner'
+import ChatWidget from './components/ChatWidget'
 import usePageTracking from './hooks/usePageTracking'
 import useClarity from './hooks/useClarity'
 import usePrivateAdminNavigation from './hooks/usePrivateAdminNavigation'
@@ -73,6 +74,7 @@ function AppInner() {
         </Suspense>
       </main>
       {!isDashboard && <Footer />}
+      {!isDashboard && <ChatWidget />}
       {!isDashboard && <AnalyticsConsentBanner />}
     </>
   )

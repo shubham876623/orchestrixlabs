@@ -4,13 +4,14 @@ export default function FounderSection() {
   return (
     <section className="section bg-paper-subtle">
       <div className="container">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-3xl">
           {/* Photo column returns once a real founder photo is added. */}
           <div className="grid grid-cols-1 gap-8 items-start">
 
             {/* Content */}
             <div>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-navy-primary mb-2">
+              <p className="mb-3 font-mono text-xs text-navy-muted">Who you work with</p>
+              <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-navy-primary mb-1">
                 {SITE.founder}
               </h2>
               <p className="text-navy-secondary mb-6">{SITE.founderTitle}</p>
@@ -39,7 +40,7 @@ export default function FounderSection() {
                 >
                   LinkedIn
                 </a>
-                <span className="text-border">•</span>
+                <span className="text-navy-disabled" aria-hidden="true">·</span>
                 <a 
                   href="https://github.com/orchestrixlabs" 
                   target="_blank" 

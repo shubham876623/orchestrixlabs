@@ -12,7 +12,7 @@ test.describe('Page Navigation', () => {
   test('should load homepage successfully', async ({ page }) => {
     await expect(page).toHaveTitle(/Orchestrix Labs/)
     await expect(homePage.heroHeading).toBeVisible()
-    await expect(homePage.heroHeading).toContainText(/AI integrations/)
+    await expect(homePage.heroHeading).toContainText(/Voice agents/)
   })
 
   test('should navigate to Services page', async ({ page }) => {

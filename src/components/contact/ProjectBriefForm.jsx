@@ -4,15 +4,26 @@ import { FiPaperclip, FiX, FiCheck, FiFileText } from 'react-icons/fi'
 import { submitContactRequest } from '../../lib/axios'
 import { ACCEPT_ATTRIBUTE, attachmentError, formatFileSize } from '../../lib/attachment'
 import { SITE, BOOKING_PATH, hasCalComBooking } from '../../lib/site'
+import { EMAIL_RE, phoneError } from '../../lib/validation'
 
-const EMPTY = { name: '', email: '', message: '', website: '' }
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const EMPTY = { name: '', email: '', phone: '', service: '', budget: '', message: '', website: '' }
+export const SERVICE_OPTIONS = [
+  'Voice AI & Chatbots',
+  'Machine Learning & AI',
+  'Full-Stack Development',
+  'Web Scraping & Automation',
+  'Workflow Automation & Integration',
+  'Not sure yet',
+]
+const BUDGET_OPTIONS = ['Under $1,000', '$1,000 – $5,000', '$5,000 – $15,000', '$15,000+', 'Not sure yet']
 
 function validate(form) {
   const errors = {}
   if (form.name.trim().length < 2) errors.name = 'Enter your full name.'
   if (!form.email.trim()) errors.email = 'Enter your email so we can reply.'
   else if (!EMAIL_RE.test(form.email.trim())) errors.email = 'This email address looks incomplete.'
+  const phone = phoneError(form.phone)
+  if (phone) errors.phone = phone
   if (form.message.trim().length < 20) errors.message = 'Describe the project in a few sentences (20 characters or more).'
   return errors
 }
@@ -98,7 +109,15 @@ export default function ProjectBriefForm({ initialMessage = '' }) {
     setStatus('sending')
     setProgress(0)
     try {
-      const fields = { name: form.name.trim(), email: form.email.trim(), message: form.message.trim(), website: form.website }
+      const fields = {
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        service: form.service,
+        budget: form.budget,
+        message: form.message.trim(),
+        website: form.website,
+      }
       await submitContactRequest(fields, file, setProgress)
       setReceipt({ firstName: fields.name.split(/\s+/)[0], email: fields.email, fileName: file?.name || '' })
       setStatus('sent')
@@ -162,7 +181,7 @@ export default function ProjectBriefForm({ initialMessage = '' }) {
       aria-describedby={`${uid}-privacy`}
     >
       <h2 className="text-xl font-semibold tracking-tight text-navy-primary">Send us your project brief</h2>
-      <p className="mt-1 text-navy-secondary">Three fields. Attach a spec if you have one.</p>
+      <p className="mt-1 text-navy-secondary">Name, email and a short description. Everything else is optional.</p>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
         <Field id={`${uid}-name`} label="Your name" error={errors.name}>
@@ -179,6 +198,29 @@ export default function ProjectBriefForm({ initialMessage = '' }) {
             aria-describedby={errors.email ? `${uid}-email-error` : undefined}
             className={`${inputBase} ${borderFor(errors.email)}`}
           />
+        </Field>
+      </div>
+
+      <div className="mt-6 grid gap-6 sm:grid-cols-3">
+        <Field id={`${uid}-phone`} label="Phone (optional)" error={errors.phone}>
+          <input
+            id={`${uid}-phone`} name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="+1 555 010 0199"
+            value={form.phone} onChange={update} aria-invalid={!!errors.phone}
+            aria-describedby={errors.phone ? `${uid}-phone-error` : undefined}
+            className={`${inputBase} ${borderFor(errors.phone)}`}
+          />
+        </Field>
+        <Field id={`${uid}-service`} label="Service">
+          <select id={`${uid}-service`} name="service" value={form.service} onChange={update} className={`${inputBase} ${borderFor()}`}>
+            <option value="">Choose one</option>
+            {SERVICE_OPTIONS.map((o) => <option key={o} value={o}>{o}</option>)}
+          </select>
+        </Field>
+        <Field id={`${uid}-budget`} label="Budget">
+          <select id={`${uid}-budget`} name="budget" value={form.budget} onChange={update} className={`${inputBase} ${borderFor()}`}>
+            <option value="">Choose one</option>
+            {BUDGET_OPTIONS.map((o) => <option key={o} value={o}>{o}</option>)}
+          </select>
         </Field>
       </div>
 

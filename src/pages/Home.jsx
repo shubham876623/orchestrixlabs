@@ -1,5 +1,5 @@
 ﻿import { Link } from 'react-router-dom'
-import { FiArrowRight, FiStar } from 'react-icons/fi'
+import { FiArrowRight } from 'react-icons/fi'
 import BookCallLink from '../components/BookCallLink'
 import SEOHead from '../components/SEOHead'
 import FAQSection from '../components/FAQSection'
@@ -8,8 +8,9 @@ import CaseStudyCard from '../components/home/CaseStudyCard'
 import HowWeWork from '../components/home/HowWeWork'
 import WhoItsFor from '../components/home/WhoItsFor'
 import FounderSection from '../components/home/FounderSection'
+import CallTrace from '../components/home/CallTrace'
 import { services } from '../data/services'
-import { FAQ, SITE, SOCIAL } from '../lib/site'
+import { FAQ, SITE, SOCIAL, STATS } from '../lib/site'
 import { getSeoPage } from '../lib/seoPages'
 import { getHomepageFeaturedProjects } from '../data/publishedProjects'
 
@@ -20,59 +21,41 @@ const fallbackTestimonials = [
   { client_name: 'Verified Upwork Client', client_role: 'AI & Full-Stack Development', rating: 5, quote: 'Experienced coder for AI related projects offering full stack development, great communicator and cooperator.' },
 ]
 
+const TRUST = [
+  'Top Rated on Upwork',
+  `${STATS.jss} Job Success`,
+  `${SITE.founderExperienceYears}+ years`,
+  `Reply within ${SITE.responseTime}`,
+]
+
 function Hero() {
   return (
-    <section className="relative min-h-[85vh] flex flex-col justify-center border-b border-border pt-24 pb-16 sm:pt-28 sm:pb-20">
-      <div className="container">
-        {/* Wordmark on first screen — hidden on small viewports (nav already shows mark) */}
-        <div className="mb-10 hidden sm:block">
-          <img
-            src="/brand/logo-wordmark-light.svg"
-            alt="Orchestrix Labs"
-            width={280}
-            height={128}
-            className="h-12 w-auto sm:h-14"
-            decoding="async"
-            fetchPriority="high"
-          />
+    <section className="border-b border-border pb-16 pt-28 sm:pt-32 lg:pb-24">
+      <div className="container grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-16">
+        <div>
+          <h1 className="max-w-2xl text-4xl font-medium leading-[1.06] tracking-[-0.03em] text-navy-primary text-balance sm:text-5xl lg:text-[3.25rem]">
+            Voice agents, CRM automation and AI systems your team can run in production
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-secondary">
+            We build and ship them for founders and operations teams: scoped on a 30-minute call,
+            delivered in milestones, handed over with documentation.
+          </p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <BookCallLink className="btn-primary btn-lg" />
+            <Link to="/portfolio" className="btn-secondary btn-lg">
+              See case studies
+            </Link>
+          </div>
+          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[13px] text-navy-muted" aria-label="Track record">
+            {TRUST.map((item) => (
+              <li key={item} className="flex items-center gap-2">
+                <span className="h-1 w-1 rounded-full bg-navy-disabled" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
-
-        {/* Clear statement - no buzzwords */}
-        <h1 className="max-w-3xl font-sans text-4xl sm:text-5xl lg:text-6xl font-semibold text-navy-primary tracking-tight leading-tight text-balance">
-          We build AI integrations that actually ship to production
-        </h1>
-        
-        <p className="mt-6 max-w-xl text-lg text-navy-body leading-relaxed">
-          Voice AI systems, CRM automation, and field-ops tools for companies with real users and real deadlines.
-        </p>
-
-        {/* Single CTA */}
-        <div className="mt-10">
-          <BookCallLink />
-        </div>
-
-        {/* Production pipeline - shows shipping process visually */}
-        <div className="mt-16 border-l-2 border-cyan-accent pl-8 space-y-6">
-          <div className="relative">
-            <h3 className="text-base font-semibold text-navy-primary mb-1">Discovery & Planning</h3>
-            <p className="text-sm text-navy-secondary">We map your workflow, identify constraints, and scope what ships first.</p>
-          </div>
-          
-          <div className="relative">
-            <h3 className="text-base font-semibold text-navy-primary mb-1">Architecture & Design</h3>
-            <p className="text-sm text-navy-secondary">System design, API contracts, and integration points locked in.</p>
-          </div>
-          
-          <div className="relative">
-            <h3 className="text-base font-semibold text-navy-primary mb-1">Development & Integration</h3>
-            <p className="text-sm text-navy-secondary">We build, test, and integrate with your existing systems.</p>
-          </div>
-          
-          <div className="relative">
-            <h3 className="text-base font-semibold text-navy-primary mb-1">Testing & Deployment</h3>
-            <p className="text-sm text-navy-secondary">Launch to production with monitoring, documentation, and handoff.</p>
-          </div>
-        </div>
+        <CallTrace />
       </div>
     </section>
   )
@@ -122,9 +105,9 @@ function FeaturedWork() {
     <section className="section">
       <div className="container">
         <div className="mb-12">
-          <h2 className="section-heading mb-4">Case Studies</h2>
+          <h2 className="section-heading mb-4">Case studies</h2>
           <p className="section-subheading">
-            Real projects, real results. Here's what we've shipped to production.
+            Systems we built for clients, with the problem, what we shipped and the stack behind it.
           </p>
         </div>
 
@@ -143,9 +126,9 @@ function FeaturedWork() {
           </div>
         )}
 
-        <div className="mt-10 text-center">
+        <div className="mt-10">
           <Link to="/portfolio" className="link inline-flex items-center gap-2">
-            View all work <FiArrowRight aria-hidden="true" />
+            All case studies <FiArrowRight aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -158,36 +141,30 @@ function Testimonials() {
     <section className="section">
       <div className="container">
         <div className="mb-12">
-          <h2 className="section-heading mb-4">Client Reviews</h2>
-          <p className="text-navy-secondary">
-            Real feedback from verified Upwork clients. Founder profile: 
-            <span className="font-semibold text-navy-primary"> 100% Job Success • Top Rated • {SITE.founderExperienceYears}+ years experience</span>
+          <h2 className="section-heading mb-4">Client reviews</h2>
+          <p className="section-subheading">
+            From verified Upwork contracts. Top Rated, {STATS.jss} Job Success, {SITE.founderExperienceYears}+ years of delivery.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {fallbackTestimonials.map((testimonial) => (
-            <figure key={testimonial.client_role} className="card p-6">
-              <div className="mb-3 flex gap-0.5" role="img" aria-label={`${testimonial.rating} star rating`}>
-                {[...Array(testimonial.rating)].map((_, j) => (
-                  <FiStar key={j} className="text-status-warning" style={{ fill: '#FBBF24' }} size={13} aria-hidden="true" />
-                ))}
-              </div>
+            <figure key={testimonial.client_role} className="card flex flex-col p-6">
               <blockquote className="flex-1 text-sm leading-relaxed text-navy-body">“{testimonial.quote}”</blockquote>
-              <figcaption className="mt-4 text-xs text-navy-secondary">
-                <span className="font-semibold text-navy-primary">{testimonial.client_name}</span> · {testimonial.client_role} · Upwork
+              <figcaption className="mt-5 border-t border-border pt-4 font-mono text-xs text-navy-muted">
+                {testimonial.client_role} · Upwork · {testimonial.rating}.0
               </figcaption>
             </figure>
           ))}
         </div>
-        <div className="mt-10 text-center">
+        <div className="mt-10">
           <a
             href={SOCIAL.upwork}
             target="_blank"
             rel="noopener noreferrer"
             className="link inline-flex items-center gap-2"
           >
-            View all reviews on Upwork <FiArrowRight aria-hidden="true" />
+            All reviews on Upwork <FiArrowRight aria-hidden="true" />
           </a>
         </div>
       </div>

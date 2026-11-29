@@ -3,25 +3,25 @@ import { FiArrowRight } from 'react-icons/fi'
 
 const VARIANTS = {
   similar: {
-    title: 'Discuss a Similar Project',
+    title: 'Discuss a similar project',
     body: 'Share the workflow you want automated. We respond with a practical scope — no inflated promises.',
-    cta: 'Discuss a Similar Project',
+    cta: 'Discuss a similar project',
   },
   consultation: {
-    title: 'Request a Technical Consultation',
+    title: 'Request a technical consultation',
     body: 'Tell us your stack, constraints, and timeline. We reply within one business day with clear next steps.',
-    cta: 'Request a Technical Consultation',
+    cta: 'Request a consultation',
   },
   automation: {
-    title: 'Explore Our AI Automation Work',
+    title: 'Our AI automation work',
     body: 'See how we connect CRM, voice, field ops, and retrieval systems for operators who need production delivery.',
-    cta: 'Explore AI Automation Work',
+    cta: 'See AI automation work',
     to: '/portfolio?category=Automation',
   },
   voice: {
-    title: 'Talk About Your Voice AI Requirements',
+    title: 'Talk about your voice AI requirements',
     body: 'From inbound qualification to multi-tenant ordering — we build telephony systems with human-reviewed controls.',
-    cta: 'Discuss Voice AI',
+    cta: 'Discuss voice AI',
   },
 }
 

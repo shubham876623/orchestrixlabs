@@ -10,7 +10,7 @@ test.describe('Homepage Content', () => {
   })
 
   test('should display hero section with correct content', async ({ page }) => {
-    await expect(homePage.heroHeading).toContainText('AI integrations')
+    await expect(homePage.heroHeading).toContainText('Voice agents')
     await expect(homePage.heroHeading).toContainText('production')
     await expect(homePage.ctaButton).toBeVisible()
     await expect(homePage.ctaButton).toContainText(/Book/)
@@ -32,7 +32,7 @@ test.describe('Homepage Content', () => {
 
   test('should display case study cards', async ({ page }) => {
     // Scroll to case studies section
-    await page.locator('text=/Case Studies|Recent Work/i').scrollIntoViewIfNeeded()
+    await page.getByRole('heading', { name: 'Case studies' }).scrollIntoViewIfNeeded()
     
     // Check that at least 1 case study card is visible
     const cardCount = await homePage.caseStudyCards.count()

@@ -4,12 +4,12 @@
  * it shows what was integrated, never an invented screenshot.
  */
 const TONES = {
-  voice: { bg: '#ECFEFF', ink: '#0E7490', line: '#67C6D6', label: 'Voice AI' },
-  crm: { bg: '#F0FDFA', ink: '#0F766E', line: '#5EC4B6', label: 'CRM integration' },
-  agents: { bg: '#F5F3FF', ink: '#6D28D9', line: '#B4A1EE', label: 'AI agents' },
-  automation: { bg: '#ECFDF5', ink: '#047857', line: '#7CCBA8', label: 'Automation' },
-  fullstack: { bg: '#EFF6FF', ink: '#1D4ED8', line: '#93B4EE', label: 'Full-stack' },
-  ml: { bg: '#FFF7ED', ink: '#C2410C', line: '#F0B088', label: 'Machine learning' },
+  voice: { bg: '#F1F3F5', ink: '#334155', line: '#94A3B8', label: 'Voice AI' },
+  crm: { bg: '#F1F3F5', ink: '#334155', line: '#94A3B8', label: 'CRM integration' },
+  agents: { bg: '#F1F3F5', ink: '#334155', line: '#94A3B8', label: 'AI agents' },
+  automation: { bg: '#F1F3F5', ink: '#334155', line: '#94A3B8', label: 'Automation' },
+  fullstack: { bg: '#F1F3F5', ink: '#334155', line: '#94A3B8', label: 'Full-stack' },
+  ml: { bg: '#F1F3F5', ink: '#334155', line: '#94A3B8', label: 'Machine learning' },
 }
 
 export default function AbstractCover({ tone = 'fullstack', title, stack = [], className = '' }) {

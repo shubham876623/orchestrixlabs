@@ -30,8 +30,8 @@ export default function FAQSection({ items = defaultFaq, className = 'section-sh
 
   return (
     <section className={className}>
-      <div className="container max-w-3xl">
-        <h2 className="mb-8 font-display text-2xl font-semibold tracking-tight text-navy-primary sm:text-3xl">
+      <div className="container"><div className="max-w-3xl">
+        <h2 className="section-heading mb-8">
           Common questions
         </h2>
         <ul className="border-b border-border">
@@ -44,7 +44,7 @@ export default function FAQSection({ items = defaultFaq, className = 'section-sh
             />
           ))}
         </ul>
-      </div>
+      </div></div>
     </section>
   )
 }

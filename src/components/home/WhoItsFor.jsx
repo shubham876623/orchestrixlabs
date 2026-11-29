@@ -3,16 +3,16 @@ import { FiCheck } from 'react-icons/fi'
 
 const targetClients = [
   {
-    type: 'B2B SaaS Companies',
+    type: 'B2B SaaS companies',
     description: 'Adding AI features to existing products—voice assistants, smart search, automated workflows.',
     examples: [
-      'AI-powered customer support chatbots',
+      'Customer support chatbots',
       'Voice-based CRM data entry',
       'Automated document processing',
     ],
   },
   {
-    type: 'Field Operations Teams',
+    type: 'Field operations teams',
     description: 'Mobile tools for teams working on-site—inspection apps, offline-first systems, real-time sync.',
     examples: [
       'Field technician scheduling systems',
@@ -21,7 +21,7 @@ const targetClients = [
     ],
   },
   {
-    type: 'Growing Tech Teams',
+    type: 'Growing tech teams',
     description: 'Engineering bandwidth for strategic projects when your core team is at capacity.',
     examples: [
       'API integrations with third-party services',
@@ -35,38 +35,32 @@ export default function WhoItsFor() {
   return (
     <section className="section">
       <div className="container">
-        <div className="mb-12 text-center">
-          <h2 className="section-heading mb-4">Who It's For</h2>
-          <p className="section-subheading mx-auto">
-            We work with companies that need production-ready systems, not demos.
+        <div className="mb-12">
+          <h2 className="section-heading mb-4">Who it's for</h2>
+          <p className="section-subheading">
+            Companies with real users and deadlines that need a system working, not a prototype.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <ul className="border-b border-border">
           {targetClients.map((client) => (
-            <div key={client.type} className="card p-6">
-              <h3 className="text-lg font-semibold text-navy-primary mb-3">
-                {client.type}
-              </h3>
-              <p className="text-sm text-navy-body leading-relaxed mb-4">
-                {client.description}
-              </p>
-              <div className="space-y-2">
+            <li key={client.type} className="grid gap-4 border-t border-border py-8 md:grid-cols-[16rem_1fr_1fr] md:gap-8">
+              <h3 className="text-lg font-medium text-navy-primary">{client.type}</h3>
+              <p className="text-navy-secondary leading-relaxed">{client.description}</p>
+              <ul className="space-y-2">
                 {client.examples.map((example) => (
-                  <div key={example} className="flex items-start gap-2">
-                    <FiCheck className="flex-shrink-0 text-cyan-accent mt-0.5" size={16} aria-hidden="true" />
-                    <span className="text-sm text-navy-secondary">{example}</span>
-                  </div>
+                  <li key={example} className="flex items-start gap-2.5 text-sm text-navy-body">
+                    <FiCheck className="mt-0.5 shrink-0 text-navy-muted" size={16} aria-hidden="true" />
+                    {example}
+                  </li>
                 ))}
-              </div>
-            </div>
+              </ul>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <div className="mt-10 text-center">
-          <p className="text-navy-secondary mb-4">
-            Not sure if we're a fit? Let's talk.
-          </p>
+        <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <p className="text-navy-secondary">Not sure it fits? A 30-minute call answers that.</p>
           <BookCallLink />
         </div>
       </div>

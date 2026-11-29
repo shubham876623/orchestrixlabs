@@ -75,52 +75,41 @@ export default function AnalyticsConsentBanner() {
   return (
     <div
       role="dialog"
-      aria-modal="true"
+      aria-modal="false"
       aria-label="Cookie settings and privacy preferences"
-      className="fixed inset-x-0 bottom-0 z-[60] p-4 sm:p-5 pointer-events-none"
+      className="fixed inset-x-0 bottom-0 z-[60] border-t border-border bg-paper-elevated/95 backdrop-blur-sm"
     >
-      <div className="pointer-events-auto mx-auto flex max-w-3xl flex-col gap-4 rounded-xl border border-border-strong bg-paper-elevated p-4 shadow-xl sm:p-5">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-sm font-semibold text-navy-primary">Cookie Settings</p>
-            <p className="mt-1 text-sm leading-relaxed text-navy-secondary">{statusLabel}</p>
-          </div>
+      <div className="container flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        <p className="text-sm leading-5 text-navy-secondary">
+          <span className="sr-only">{statusLabel} </span>
+          Optional analytics (Microsoft Clarity and page views) run only if you accept.{' '}
+          <Link
+            to="/privacy-policy#cookies-analytics"
+            className="font-medium text-navy-primary underline underline-offset-2 hover:text-cyan-hover"
+            onClick={() => setOpen(false)}
+          >
+            Privacy policy
+          </Link>
+        </p>
+        <div className="flex shrink-0 items-center gap-2">
           {hasAnalyticsConsentDecision() && (
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="rounded-md px-2 py-1 text-sm text-navy-secondary hover:bg-paper-subtle hover:text-navy-primary"
+              className="rounded-lg px-3 py-2 text-sm text-navy-secondary hover:bg-paper-subtle hover:text-navy-primary"
               aria-label="Close cookie settings"
             >
               Close
             </button>
           )}
-        </div>
-        <p className="text-sm leading-relaxed text-navy-body">
-          With your opt-in, Microsoft Clarity and limited first-party page-view analytics run on public pages
-          only. Decline anytime — see our{' '}
-          <Link
-            to="/privacy-policy#cookies-analytics"
-            className="font-medium text-cyan-hover underline underline-offset-2 hover:text-navy-primary"
-            onClick={() => setOpen(false)}
-          >
-            Privacy Policy
-          </Link>
-          .
-        </p>
-        <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
           <button
             type="button"
             onClick={() => choose('denied')}
-            className="btn-secondary"
+            className="rounded-lg px-3 py-2 text-sm font-medium text-navy-secondary hover:bg-paper-subtle hover:text-navy-primary"
           >
             {consent === 'granted' ? 'Withdraw analytics' : 'Decline'}
           </button>
-          <button
-            type="button"
-            onClick={() => choose('granted')}
-            className="btn-secondary"
-          >
+          <button type="button" onClick={() => choose('granted')} className="btn-secondary py-2 text-sm">
             {consent === 'granted' ? 'Keep analytics on' : 'Accept analytics'}
           </button>
         </div>
