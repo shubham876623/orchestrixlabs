@@ -1,18 +1,18 @@
 {
   "version": 1,
   "host": "orchestrixlabs.com",
-  "updatedAt": "2026-11-30T04:05:49.893Z",
+  "updatedAt": "2026-11-30T04:36:49.427Z",
   "lastResponse": {
     "status": 200,
-    "at": "2026-11-30T04:05:49.893Z",
-    "count": 2
+    "at": "2026-11-30T04:36:49.427Z",
+    "count": 5
   },
   "entries": {
     "https://orchestrixlabs.com/": {
-      "fingerprint": "ba119ac5d5b319b44e5cb0eb7db2da2e80f152b3c21565a785023dbb077ec4c3"
+      "fingerprint": "e6d9f41c04ae1aabe88ac651eb129db9e53d913e6cc1443adeefc53ab39392b1"
     },
     "https://orchestrixlabs.com/services": {
-      "fingerprint": "cb83befc3f5100b6644f5a1814a85283733800f6b9d2c9649e6b1f753334cd0d"
+      "fingerprint": "070bb636ee1baa1f2918b21b426f0aad1c9599f3ca3af09360e1a20ac634c1d5"
     },
     "https://orchestrixlabs.com/portfolio": {
       "fingerprint": "70c4ad2b0d7221a43872a3d8576563fc912a3cb214d9b186477b845834c499c0"
@@ -51,16 +51,16 @@
       "fingerprint": "97c85f824f235d890bc05b9b2f6b56d6d57eb0ea8c4dd45ae410ddc6a568488e"
     },
     "https://orchestrixlabs.com/about": {
-      "fingerprint": "f742a3840aecb0a6fc40c4c41527ef7f1c3477feb987512efd9218cb6510a206"
+      "fingerprint": "bde3d683b749838b564d2bda05443f5c88bc5c95634fdff1c698a8aafda2c4ec"
     },
     "https://orchestrixlabs.com/reviews": {
       "fingerprint": "2b394a7ae3ca57d997dd06eed791b0fa835efdde1bcefa4c88c3ecb4ee024adb"
     },
     "https://orchestrixlabs.com/contact": {
-      "fingerprint": "c21d7442de699e36bc32ffa0c063964d88cca7232b5f30bf50c7592eb23c5060"
+      "fingerprint": "5f3b6605bc2c4b279a83242dbc070ab96cbda0ca3493cceb314f5482a6cad1f5"
     },
     "https://orchestrixlabs.com/privacy-policy": {
-      "fingerprint": "5a38f71857e71bc5682ad3787ec5be4b2dfa279d8dd612e50d8e49ea1ed5dc3c"
+      "fingerprint": "1f60381c0ececcda396326903642aeef21b9a35be6a0150ad1329535861b8c4f"
     }
   }
 }
