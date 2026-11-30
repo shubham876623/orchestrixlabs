@@ -1,11 +1,11 @@
 {
   "version": 1,
   "host": "orchestrixlabs.com",
-  "updatedAt": "2026-11-30T05:34:58.237Z",
+  "updatedAt": "2026-11-30T06:43:39.256Z",
   "lastResponse": {
     "status": 200,
-    "at": "2026-11-30T05:34:58.237Z",
-    "count": 7
+    "at": "2026-11-30T06:43:39.256Z",
+    "count": 13
   },
   "entries": {
     "https://orchestrixlabs.com/": {
@@ -15,25 +15,43 @@
       "fingerprint": "070bb636ee1baa1f2918b21b426f0aad1c9599f3ca3af09360e1a20ac634c1d5"
     },
     "https://orchestrixlabs.com/services/voice-ai-agents": {
-      "fingerprint": "58904c81dc54ee8af8ab3af2766d6591d4ef23c8fe41ea83f56529ca62fae5ee"
+      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
     },
     "https://orchestrixlabs.com/services/ai-agents-rag": {
-      "fingerprint": "58904c81dc54ee8af8ab3af2766d6591d4ef23c8fe41ea83f56529ca62fae5ee"
+      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
     },
     "https://orchestrixlabs.com/services/full-stack-development": {
-      "fingerprint": "58904c81dc54ee8af8ab3af2766d6591d4ef23c8fe41ea83f56529ca62fae5ee"
+      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
     },
     "https://orchestrixlabs.com/services/web-scraping-data-pipelines": {
-      "fingerprint": "58904c81dc54ee8af8ab3af2766d6591d4ef23c8fe41ea83f56529ca62fae5ee"
+      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
     },
     "https://orchestrixlabs.com/services/workflow-automation": {
-      "fingerprint": "58904c81dc54ee8af8ab3af2766d6591d4ef23c8fe41ea83f56529ca62fae5ee"
+      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
     },
     "https://orchestrixlabs.com/ai-automation-agency-india": {
-      "fingerprint": "58904c81dc54ee8af8ab3af2766d6591d4ef23c8fe41ea83f56529ca62fae5ee"
+      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
     },
     "https://orchestrixlabs.com/ai-development-company-chandigarh": {
-      "fingerprint": "58904c81dc54ee8af8ab3af2766d6591d4ef23c8fe41ea83f56529ca62fae5ee"
+      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
+    },
+    "https://orchestrixlabs.com/hubspot-automation-services": {
+      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
+    },
+    "https://orchestrixlabs.com/twilio-synthflow-voice-ai-development": {
+      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
+    },
+    "https://orchestrixlabs.com/ai-phone-ordering-for-restaurants": {
+      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
+    },
+    "https://orchestrixlabs.com/guides": {
+      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
+    },
+    "https://orchestrixlabs.com/guides/ai-voice-agent-cost": {
+      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
+    },
+    "https://orchestrixlabs.com/guides/n8n-vs-zapier": {
+      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
     },
     "https://orchestrixlabs.com/portfolio": {
       "fingerprint": "70c4ad2b0d7221a43872a3d8576563fc912a3cb214d9b186477b845834c499c0"
