@@ -2,10 +2,11 @@
   "buildCommand": "npm run build:production",
   "framework": "vite",
   "rewrites": [
-    {
-      "source": "/((?!api/).*)",
-      "destination": "/app-shell.html"
-    }
+    { "source": "/dashboard", "destination": "/app-shell.html" },
+    { "source": "/dashboard/:path*", "destination": "/app-shell.html" },
+    { "source": "/staff", "destination": "/app-shell.html" },
+    { "source": "/staff/:path*", "destination": "/app-shell.html" },
+    { "source": "/portfolio/:slug", "destination": "/app-shell.html" }
   ],
   "headers": [
     {

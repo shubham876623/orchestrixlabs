@@ -1,17 +1,20 @@
 import { useSearchParams } from 'react-router-dom'
 import {
-  FiMail, FiLinkedin, FiGithub, FiInstagram, FiMapPin, FiClock, FiGlobe,
+  FiMail, FiLinkedin, FiGithub, FiInstagram, FiMapPin, FiClock, FiGlobe, FiPhone,
 } from 'react-icons/fi'
 import { SiUpwork } from 'react-icons/si'
+import { FaWhatsapp } from 'react-icons/fa'
 import SEOHead from '../components/SEOHead'
 import ContactFindUsSection from '../components/ContactFindUsSection'
 import ProjectBriefForm from '../components/contact/ProjectBriefForm'
-import { SITE, SOCIAL, mapsOpenUrl } from '../lib/site'
+import { SITE, SOCIAL, PHONE_HREF, mapsOpenUrl, whatsappUrl } from '../lib/site'
 import { getSeoPage } from '../lib/seoPages'
 import { getPublishedProjectBySlug } from '../data/publishedProjects'
 
 const contactInfo = [
   { icon: FiMail, label: 'Email', value: SITE.email, href: `mailto:${SITE.email}` },
+  { icon: FaWhatsapp, label: 'WhatsApp', value: `${SITE.phoneDisplay} · message us`, href: whatsappUrl() },
+  { icon: FiPhone, label: 'Phone', value: SITE.phoneDisplay, href: PHONE_HREF },
   { icon: FiMapPin, label: 'Office', value: SITE.address.formatted, href: mapsOpenUrl() },
   { icon: FiClock, label: 'Business hours', value: `${SITE.businessHours} (${SITE.timezone})`, href: null },
   { icon: FiGlobe, label: 'Serving', value: 'Clients worldwide, remote-first', href: null },

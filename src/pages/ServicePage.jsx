@@ -1,4 +1,5 @@
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
+import NotFound from './NotFound'
 import { FiArrowRight, FiCheck } from 'react-icons/fi'
 import SEOHead from '../components/SEOHead'
 import BookCallLink from '../components/BookCallLink'
@@ -13,7 +14,7 @@ import { SITE } from '../lib/site'
 export default function ServicePage() {
   const { slug } = useParams()
   const page = getServicePage(slug)
-  if (!page) return <Navigate to="/services" replace />
+  if (!page) return <NotFound />
 
   const cases = page.caseStudies
     .map((s) => getPublishedProjectBySlug(s))

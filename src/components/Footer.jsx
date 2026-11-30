@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { FiGithub, FiLinkedin, FiMail, FiInstagram, FiMapPin } from 'react-icons/fi'
 import { SiUpwork } from 'react-icons/si'
-import { SITE, SOCIAL, mapsOpenUrl } from '../lib/site'
+import { FaWhatsapp } from 'react-icons/fa'
+import { SITE, SOCIAL, PHONE_HREF, mapsOpenUrl, whatsappUrl } from '../lib/site'
 import { openPrivacyPreferences } from '../lib/analyticsConsent'
 import BrandLogo from './BrandLogo'
 
@@ -30,6 +31,7 @@ const socials = [
   { icon: SiUpwork, href: SOCIAL.upwork, label: 'Upwork' },
   { icon: FiInstagram, href: SOCIAL.instagram, label: 'Instagram' },
   { icon: FiMail, href: `mailto:${SITE.email}`, label: 'Email' },
+  { icon: FaWhatsapp, href: whatsappUrl(), label: 'WhatsApp' },
 ]
 
 export default function Footer() {
@@ -46,6 +48,9 @@ export default function Footer() {
             <div className="mt-4 space-y-2">
               <a href={`mailto:${SITE.email}`} className="text-navy-secondary hover:text-cyan-accent text-sm transition-colors block">
                 {SITE.email}
+              </a>
+              <a href={PHONE_HREF} className="text-navy-secondary hover:text-cyan-accent text-sm transition-colors block">
+                {SITE.phoneDisplay} <span className="text-navy-muted">(call or WhatsApp)</span>
               </a>
               <a
                 href={mapsOpenUrl()}

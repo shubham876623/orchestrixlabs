@@ -8,6 +8,10 @@ export const SITE = {
   positioning: 'AI Engineering. Built for Real-World Operations.',
   url: 'https://orchestrixlabs.com',
   email: 'contact@orchestrixlabs.com',
+  /** Phone and WhatsApp (same number). E.164 for tel:/schema, digits-only for wa.me. */
+  phone: '+919762301655',
+  phoneDisplay: '+91 97623 01655',
+  whatsappNumber: '919762301655',
   /** Privacy / data-rights requests — founder-designated contact */
   privacyEmail: 'shubham@orchestrixlabs.com',
   founder: 'Shubham Saini',
@@ -40,6 +44,13 @@ export const SOCIAL = {
   instagram: 'https://www.instagram.com/orchestrixlabs',
   instagramHandle: '@orchestrixlabs',
 }
+
+/** WhatsApp chat with the team, message pre-filled so the visitor only has to press send. */
+export function whatsappUrl(text = `Hi ${SITE.name}, I found you on your website and would like to talk about a project.`) {
+  return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(text)}`
+}
+
+export const PHONE_HREF = `tel:${SITE.phone}`
 
 /** Open Google Maps in a new tab (search by formatted address). */
 export function mapsOpenUrl(addressFormatted = SITE.address.formatted) {

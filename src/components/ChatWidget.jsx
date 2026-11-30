@@ -1,8 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { FiMessageSquare, FiX, FiArrowUp, FiCheck } from 'react-icons/fi'
+import { Link, useLocation } from 'react-router-dom'
+import { FiMessageSquare, FiX, FiArrowUp, FiCheck, FiPhone } from 'react-icons/fi'
+import { FaWhatsapp } from 'react-icons/fa'
 import api from '../lib/axios'
-import { SITE } from '../lib/site'
+import { SITE, PHONE_HREF, whatsappUrl } from '../lib/site'
 import { EMAIL_RE, phoneError } from '../lib/validation'
 import { ANALYTICS_CONSENT_EVENT, hasAnalyticsConsentDecision } from '../lib/analyticsConsent'
 
@@ -133,7 +134,10 @@ export default function ChatWidget() {
   const listRef = useRef(null)
   const inputRef = useRef(null)
   const panelId = useId()
-  // Sit above the first-visit cookie bar until the visitor makes a choice.
+  const { pathname } = useLocation()
+  const waHref = whatsappUrl(`Hi ${SITE.name}, I'm on your website (orchestrixlabs.com${pathname}) and would like to talk about a project.`)
+  // Sit above the first-visit cookie bar until the visitor makes a choice. The open panel
+  // always sits 0.75rem above the launcher (bottom offset + 3rem launcher + 0.75rem gap).
   const [cookieBar, setCookieBar] = useState(false)
 
   useEffect(() => {
@@ -195,7 +199,11 @@ export default function ChatWidget() {
           id={panelId}
           role="dialog"
           aria-label="Ask Orchestrix Labs"
-          className="fixed inset-x-3 bottom-20 z-50 flex max-h-[min(36rem,calc(100dvh-7rem))] flex-col overflow-hidden rounded-2xl border border-border bg-paper-elevated shadow-[0_8px_24px_rgba(15,23,42,0.12)] sm:inset-x-auto sm:right-5 sm:w-[24rem]"
+          className={`fixed inset-x-3 z-50 flex flex-col overflow-hidden rounded-2xl border border-border bg-paper-elevated shadow-[0_8px_24px_rgba(15,23,42,0.12)] sm:inset-x-auto sm:right-5 sm:w-[24rem] ${
+            cookieBar
+              ? 'bottom-[12.75rem] max-h-[min(36rem,calc(100dvh-15rem))] sm:bottom-[8.75rem] sm:max-h-[min(36rem,calc(100dvh-11rem))]'
+              : 'bottom-20 max-h-[min(36rem,calc(100dvh-7rem))]'
+          }`}
         >
           <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
             <div>
@@ -256,25 +264,53 @@ export default function ChatWidget() {
                 <FiArrowUp size={18} aria-hidden="true" />
               </button>
             </div>
-            {!showLead && !sentTo && (
-              <button type="button" onClick={() => setShowLead(true)} className="mt-2 text-xs text-navy-secondary underline underline-offset-2 hover:text-navy-primary">
-                Talk to a person instead
-              </button>
-            )}
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-navy-secondary">
+              {!showLead && !sentTo && (
+                <button type="button" onClick={() => setShowLead(true)} className="underline underline-offset-2 hover:text-navy-primary">
+                  Talk to a person instead
+                </button>
+              )}
+              <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline underline-offset-2 hover:text-navy-primary">
+                <FaWhatsapp size={13} aria-hidden="true" /> WhatsApp us
+              </a>
+              <a href={PHONE_HREF} className="inline-flex items-center gap-1 underline underline-offset-2 hover:text-navy-primary">
+                <FiPhone size={12} aria-hidden="true" /> {SITE.phoneDisplay}
+              </a>
+            </div>
           </form>
         </section>
       )}
 
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        aria-controls={open ? panelId : undefined}
-        className={`fixed right-5 z-50 inline-flex h-12 ${cookieBar ? 'bottom-36 sm:bottom-20' : 'bottom-5'} items-center gap-2 rounded-full bg-navy-primary px-5 text-sm font-medium text-white shadow-[0_8px_24px_rgba(15,23,42,0.18)] transition-colors hover:bg-cyan-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent focus-visible:ring-offset-2`}
-      >
-        {open ? <FiX size={18} aria-hidden="true" /> : <FiMessageSquare size={18} aria-hidden="true" />}
-        {open ? 'Close' : 'Ask a question'}
-      </button>
+      <div className={`fixed right-5 z-50 flex flex-col items-end gap-3 ${cookieBar ? 'bottom-36 sm:bottom-20' : 'bottom-5'}`}>
+        {!open && (
+          <>
+            <a
+              href={waHref} target="_blank" rel="noopener noreferrer"
+              aria-label={`Chat on WhatsApp (${SITE.phoneDisplay})`} title="Chat on WhatsApp"
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(15,23,42,0.18)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent focus-visible:ring-offset-2"
+            >
+              <FaWhatsapp size={26} aria-hidden="true" />
+            </a>
+            <a
+              href={PHONE_HREF}
+              aria-label={`Call ${SITE.phoneDisplay}`} title={`Call ${SITE.phoneDisplay}`}
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-border bg-paper-elevated text-navy-primary shadow-[0_8px_24px_rgba(15,23,42,0.12)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent focus-visible:ring-offset-2"
+            >
+              <FiPhone size={20} aria-hidden="true" />
+            </a>
+          </>
+        )}
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          aria-controls={open ? panelId : undefined}
+          className="inline-flex h-12 items-center gap-2 rounded-full bg-navy-primary px-5 text-sm font-medium text-white shadow-[0_8px_24px_rgba(15,23,42,0.18)] transition-colors hover:bg-cyan-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent focus-visible:ring-offset-2"
+        >
+          {open ? <FiX size={18} aria-hidden="true" /> : <FiMessageSquare size={18} aria-hidden="true" />}
+          {open ? 'Close' : 'Ask a question'}
+        </button>
+      </div>
     </>
   )
 }

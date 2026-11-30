@@ -27,8 +27,37 @@ test.describe('Service pages', () => {
     }
   })
 
-  test('unknown service slug redirects to /services', async ({ page }) => {
+  test('unknown service slug shows a noindex not-found page', async ({ page }) => {
     await page.goto('/services/not-a-service')
-    await expect(page).toHaveURL(/\/services$/)
+    await expect(page).toHaveURL(/\/services\/not-a-service$/)
+    await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible()
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
+  })
+
+  test('unknown route shows the not-found page instead of the homepage', async ({ page }) => {
+    await page.goto('/this-page-does-not-exist')
+    await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible()
+    await expect(page.getByRole('link', { name: /back to the homepage/i })).toHaveAttribute('href', '/')
+  })
+})
+
+test.describe('Contact buttons', () => {
+  test('WhatsApp and call buttons link to the team number', async ({ page }) => {
+    await page.goto('/services/voice-ai-agents')
+    const wa = page.getByRole('link', { name: /chat on whatsapp/i })
+    await expect(wa).toBeVisible()
+    const href = await wa.getAttribute('href')
+    expect(href).toMatch(/^https:\/\/wa\.me\/919762301655\?text=/)
+    expect(decodeURIComponent(href!.split('text=')[1])).toContain('/services/voice-ai-agents')
+    await expect(page.getByRole('link', { name: /call \+91 97623 01655/i })).toHaveAttribute('href', 'tel:+919762301655')
+  })
+
+  test('open chat panel does not cover the launcher while the cookie bar is shown', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('button', { name: /ask a question/i }).click()
+    const panel = await page.getByRole('dialog', { name: 'Ask Orchestrix Labs' }).boundingBox()
+    const launcher = await page.getByRole('button', { name: /^close$/i }).boundingBox()
+    expect(panel!.y + panel!.height).toBeLessThanOrEqual(launcher!.y)
+    await expect(page.getByRole('button', { name: 'Send' })).toBeInViewport()
   })
 })

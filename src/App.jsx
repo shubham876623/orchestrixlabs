@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect, lazy, Suspense } from 'react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -24,6 +24,7 @@ const Reviews = lazy(() => import('./pages/Reviews'))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const StaffEditorial = lazy(() => import('./pages/StaffEditorial'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 function RouteFallback() {
   return (
@@ -71,7 +72,7 @@ function AppInner() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/staff" element={<StaffEditorial />} />
             <Route path="/staff/*" element={<StaffEditorial />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </main>

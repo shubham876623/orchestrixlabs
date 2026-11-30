@@ -191,6 +191,23 @@ async function main() {
     written += 1
   }
 
+  // dist/404.html: Vercel serves it with a real 404 status for any path that matches no
+  // file and no rewrite (vercel.json only rewrites /dashboard and /staff to the SPA shell).
+  try {
+    const rendered = await render('/404')
+    let html = template
+    html = replaceTitle(html, absoluteTitle('Page not found'))
+    html = replaceOrInsertMeta(html, { attr: 'name', key: 'description', content: 'This page does not exist.' })
+    html = replaceOrInsertMeta(html, { attr: 'name', key: 'robots', content: 'noindex, follow' })
+    html = html.replace(/\s*<link[^>]*rel=["']canonical["'][^>]*>/i, '')
+    html = injectSsrMarkup(html, rendered.html, '/404')
+    writeFileSync(join(distDir, '404.html'), html, 'utf8')
+    console.log('prerender-routes: wrote 404.html')
+  } catch (err) {
+    console.warn('prerender-routes: SSR failed for 404.html:', err.message)
+    if (process.env.PRERENDER_STRICT === '1') process.exit(1)
+  }
+
   console.log(`prerender-routes: wrote ${written} HTML files (static + case studies), ${fallbacks} text-shell fallbacks`)
   if (fallbacks > 0 && process.env.PRERENDER_STRICT === '1') process.exit(1)
 }
