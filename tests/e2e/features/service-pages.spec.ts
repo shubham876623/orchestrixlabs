@@ -49,7 +49,19 @@ test.describe('Contact buttons', () => {
     const href = await wa.getAttribute('href')
     expect(href).toMatch(/^https:\/\/wa\.me\/919762301655\?text=/)
     expect(decodeURIComponent(href!.split('text=')[1])).toContain('/services/voice-ai-agents')
-    await expect(page.getByRole('link', { name: /call \+91 97623 01655/i })).toHaveAttribute('href', 'tel:+919762301655')
+  })
+
+  test('phone button shows the number with Call and Copy, and closes on Escape', async ({ page }) => {
+    await page.goto('/services/voice-ai-agents')
+    await page.getByRole('button', { name: /phone: \+91 97623 01655/i }).click()
+    const card = page.getByRole('dialog', { name: 'Phone number' })
+    await expect(card).toBeVisible()
+    await expect(card).toContainText('+91 97623 01655')
+    await expect(card.getByRole('link', { name: 'Call' })).toHaveAttribute('href', 'tel:+919762301655')
+    await expect(card.getByRole('button', { name: /copy/i })).toBeVisible()
+    await expect(card).toBeInViewport({ ratio: 1 })
+    await page.keyboard.press('Escape')
+    await expect(card).toBeHidden()
   })
 
   test('open chat panel does not cover the launcher while the cookie bar is shown', async ({ page }) => {

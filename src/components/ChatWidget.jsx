@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { FiMessageSquare, FiX, FiArrowUp, FiCheck, FiPhone } from 'react-icons/fi'
+import { FiMessageSquare, FiX, FiArrowUp, FiCheck, FiPhone, FiCopy } from 'react-icons/fi'
 import { FaWhatsapp } from 'react-icons/fa'
 import api from '../lib/axios'
 import { SITE, PHONE_HREF, whatsappUrl } from '../lib/site'
@@ -157,6 +157,32 @@ export default function ChatWidget() {
     if (el) el.scrollTop = el.scrollHeight
   }, [messages, showLead, busy, sentTo])
 
+  // Phone card: shows the number (desktop browsers can't dial), with Call and Copy.
+  const [phoneOpen, setPhoneOpen] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const phoneRef = useRef(null)
+  const phoneCardId = useId()
+
+  useEffect(() => {
+    if (!phoneOpen) return undefined
+    const onKey = (e) => { if (e.key === 'Escape') setPhoneOpen(false) }
+    const onDown = (e) => { if (!phoneRef.current?.contains(e.target)) setPhoneOpen(false) }
+    window.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onDown)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onDown)
+    }
+  }, [phoneOpen])
+
+  const copyPhone = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE.phoneDisplay)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch { /* clipboard blocked: the number is on screen to copy by hand */ }
+  }
+
   useEffect(() => {
     if (!open) return undefined
     const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
@@ -291,13 +317,36 @@ export default function ChatWidget() {
             >
               <FaWhatsapp size={26} aria-hidden="true" />
             </a>
-            <a
-              href={PHONE_HREF}
-              aria-label={`Call ${SITE.phoneDisplay}`} title={`Call ${SITE.phoneDisplay}`}
-              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-border bg-paper-elevated text-navy-primary shadow-[0_8px_24px_rgba(15,23,42,0.12)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent focus-visible:ring-offset-2"
-            >
-              <FiPhone size={20} aria-hidden="true" />
-            </a>
+            <div ref={phoneRef} className="relative">
+              {phoneOpen && (
+                <div
+                  id={phoneCardId} role="dialog" aria-label="Phone number"
+                  className="absolute right-14 top-1/2 w-60 -translate-y-1/2 rounded-xl border border-border bg-paper-elevated p-3 shadow-[0_8px_24px_rgba(15,23,42,0.12)]"
+                >
+                  <p className="text-xs text-navy-muted">Call or WhatsApp</p>
+                  <p className="mt-0.5 font-mono text-base font-medium tabular-nums text-navy-primary">{SITE.phoneDisplay}</p>
+                  <div className="mt-2 flex gap-2">
+                    <a href={PHONE_HREF} className="btn-primary inline-flex flex-1 items-center justify-center gap-1.5 px-3 py-1.5 text-sm">
+                      <FiPhone size={14} aria-hidden="true" /> Call
+                    </a>
+                    <button
+                      type="button" onClick={copyPhone}
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-sm text-navy-body hover:bg-paper-subtle"
+                    >
+                      {copied ? <><FiCheck size={14} aria-hidden="true" /> Copied</> : <><FiCopy size={14} aria-hidden="true" /> Copy</>}
+                    </button>
+                  </div>
+                </div>
+              )}
+              <button
+                type="button" onClick={() => setPhoneOpen((v) => !v)}
+                aria-expanded={phoneOpen} aria-controls={phoneOpen ? phoneCardId : undefined}
+                aria-label={`Phone: ${SITE.phoneDisplay}`} title={SITE.phoneDisplay}
+                className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-border bg-paper-elevated text-navy-primary shadow-[0_8px_24px_rgba(15,23,42,0.12)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent focus-visible:ring-offset-2"
+              >
+                <FiPhone size={20} aria-hidden="true" />
+              </button>
+            </div>
           </>
         )}
         <button
