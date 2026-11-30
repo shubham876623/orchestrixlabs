@@ -13,6 +13,7 @@ const footerLinks = {
     { name: 'Portfolio', path: '/portfolio' },
     { name: 'Work History', path: '/work-history' },
     { name: 'Client Reviews', path: '/reviews' },
+    { name: 'Guides', path: '/guides' },
     { name: 'Contact', path: '/contact' },
     { name: 'Privacy Policy', path: '/privacy-policy' },
   ],

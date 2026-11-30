@@ -45,6 +45,9 @@ test.describe('Keyword landing pages', () => {
   for (const [path, h1] of [
     ['/ai-automation-agency-india', /AI automation agency in India/],
     ['/ai-development-company-chandigarh', /AI development company in Chandigarh and Mohali/],
+    ['/hubspot-automation-services', /HubSpot automation and integration services/],
+    ['/twilio-synthflow-voice-ai-development', /Twilio and SynthFlow voice AI agent development/],
+    ['/ai-phone-ordering-for-restaurants', /AI phone ordering for restaurants/],
   ] as const) {
     test(`${path} renders with one H1, services, case studies and FAQ`, async ({ page }) => {
       await page.goto(path)
@@ -61,6 +64,29 @@ test.describe('Keyword landing pages', () => {
     await page.goto('/')
     await expect(page.locator('footer a[href="/ai-automation-agency-india"]')).toBeAttached()
     await expect(page.locator('footer a[href="/ai-development-company-chandigarh"]')).toBeAttached()
+  })
+})
+
+test.describe('Guides', () => {
+  test('index lists guides and links into each article', async ({ page }) => {
+    await page.goto('/guides')
+    await expect(page.getByRole('heading', { level: 1, name: 'Guides' })).toBeVisible()
+    await page.getByRole('link', { name: /n8n vs Zapier/i }).click()
+    await expect(page).toHaveURL(/\/guides\/n8n-vs-zapier$/)
+    await expect(page.locator('h1')).toHaveCount(1)
+    await expect(page.getByRole('heading', { name: 'Sources' })).toBeVisible()
+    await expect(page.locator('a[href="/services/workflow-automation"]').first()).toBeVisible()
+  })
+
+  test('service page links to its guide and keyword pages', async ({ page }) => {
+    await page.goto('/services/voice-ai-agents')
+    await expect(page.locator('a[href="/guides/ai-voice-agent-cost"]')).toBeAttached()
+    await expect(page.locator('a[href="/ai-phone-ordering-for-restaurants"]')).toBeAttached()
+  })
+
+  test('unknown guide shows not-found', async ({ page }) => {
+    await page.goto('/guides/does-not-exist')
+    await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible()
   })
 })
 

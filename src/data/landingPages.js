@@ -66,6 +66,90 @@ export const LANDING_PAGES = [
       { q: 'Can we talk in Hindi?', a: 'Yes. Calls and messages can be in English or Hindi.' },
     ],
   },
+  {
+    slug: 'hubspot-automation-services',
+    name: 'HubSpot automation and integration',
+    title: 'HubSpot Automation & Integration Services',
+    description:
+      'HubSpot automation and API integration services: lead capture, AI voice qualification, chatbots that create contacts, workflows and reporting, built on the HubSpot API.',
+    h1: 'HubSpot automation and integration services',
+    lead:
+      'We connect HubSpot to the rest of your business: forms that trigger AI qualification calls, chatbots and scrapers that create contacts, and workflows that keep every outcome inside your CRM for sales to own.',
+    intro: [
+      'HubSpot is where your sales team works, so automation should write back to it, not around it. We build on the HubSpot API and webhooks, so calls, transcripts, meetings and new contacts land on the right record without manual typing.',
+      'Typical projects: speed-to-lead calls for new form fills, AI assistants that capture leads into HubSpot, lead discovery that feeds the CRM, and integrations between HubSpot and your other tools.',
+    ],
+    services: ['workflow-automation', 'voice-ai-agents', 'ai-agents-rag', 'web-scraping-data-pipelines'],
+    caseStudies: ['hubspot-voice-lead-qualification', 'retail-flooring-automation-suite', 'ai-estimating-field-ops'],
+    reasons: [
+      ['CRM stays the source of truth', 'Every automation logs back to HubSpot: call status, recordings, transcripts, meetings and contact details, so sales follow-up never depends on a separate tool.'],
+      ['Speed to lead', 'A new form fill can trigger an AI qualification call and meeting booking straight away, instead of waiting for someone to call back.'],
+      ['People stay in control', 'Automations hand off to your team at the points you choose. Nothing closes deals or changes records you did not plan for.'],
+      ['Beyond HubSpot', 'We also integrate GoHighLevel, AroFlo, Xero, Gmail and Google Sheets, and custom APIs when your stack needs it.'],
+    ],
+    faq: [
+      { q: 'What can you automate in HubSpot?', a: 'Lead capture from chatbots, forms and scraped lead lists; AI voice calls that qualify new leads and book meetings in HubSpot Meetings; logging of call outcomes and transcripts; and syncing HubSpot with your other business tools through the API.' },
+      { q: 'Do you use HubSpot workflows or custom code?', a: 'Both. Native HubSpot workflows cover simple rules. When a process needs AI, external systems or logic HubSpot cannot express, we build it on the HubSpot API with webhooks and a small backend service.' },
+      { q: 'Can an AI agent call our HubSpot leads?', a: 'Yes. Our HubSpot lead qualification case study shows it end to end: a form submission triggers an outbound SynthFlow call, the meeting is booked in HubSpot, and the call details are logged on the contact for sales.' },
+      { q: 'How long does a HubSpot automation project take?', a: 'Workflow automation usually takes 1–2 weeks. Projects that add a voice agent usually take 2–4 weeks. You get the timeline in the written proposal before work starts.' },
+    ],
+  },
+  {
+    slug: 'twilio-synthflow-voice-ai-development',
+    name: 'Twilio and SynthFlow voice AI development',
+    title: 'Twilio & SynthFlow Voice AI Agent Development',
+    description:
+      'Voice AI agent development on Twilio and SynthFlow: inbound and outbound AI calls, lead qualification, phone ordering, SMS follow-up and CRM logging, built with Python and FastAPI.',
+    h1: 'Twilio and SynthFlow voice AI agent development',
+    lead:
+      'We build AI phone agents on Twilio and SynthFlow that answer and place calls, qualify leads, take orders and book meetings, with a Python backend that writes every result to your systems.',
+    intro: [
+      'A voice agent is only useful when the call result goes somewhere. We pair the voice platform with a FastAPI backend that receives call webhooks, parses what was said, stores it and triggers the next step: a CRM update, a kitchen ticket, an SMS or a person.',
+      'Twilio handles telephony and SMS, SynthFlow runs the conversation, and OpenAI models sit behind it where the flow needs them. We pick the setup based on your call volume, languages and the systems the agent must update.',
+    ],
+    services: ['voice-ai-agents', 'workflow-automation', 'full-stack-development'],
+    caseStudies: ['hubspot-voice-lead-qualification', 'restaurant-voice-ordering', 'twilio-outbound-call-center'],
+    reasons: [
+      ['Inbound and outbound', 'Agents that answer incoming calls, and outbound systems that call new leads or run dialing campaigns with operator controls.'],
+      ['Results land in your systems', 'Webhook handlers turn calls into structured records: CRM fields, orders, meetings and SMS confirmations.'],
+      ['Human handoff', 'The agent passes calls to a person or takes a message, based on rules you set.'],
+      ['Shipped in weeks', 'Most voice AI projects take 2–4 weeks from discovery call to production.'],
+    ],
+    faq: [
+      { q: 'Why Twilio and SynthFlow?', a: 'Twilio is a reliable base for phone numbers, calls and SMS. SynthFlow runs the AI conversation and sends call events to our backend by webhook. Together they let us build agents quickly and connect them to any system with an API.' },
+      { q: 'Can the agent make outbound calls?', a: 'Yes. One case study triggers an outbound qualification call when a HubSpot form is submitted; another is an outbound call-center platform on Twilio Voice with campaign controls.' },
+      { q: 'Can it take orders over the phone?', a: 'Yes. Our restaurant platform takes phone orders with SynthFlow, saves them as structured orders, and can print kitchen tickets and send SMS confirmations through Twilio.' },
+      { q: 'What does a voice agent cost to run?', a: 'Running costs are mostly per minute: telephony, speech and AI model usage. Our guide on AI voice agent costs explains the parts, and we estimate yours in the proposal.' },
+    ],
+  },
+  {
+    slug: 'ai-phone-ordering-for-restaurants',
+    name: 'AI phone ordering for restaurants',
+    title: 'AI Phone Ordering for Restaurants',
+    description:
+      'An AI phone ordering agent for restaurants: answers calls, takes orders, sends kitchen tickets and SMS confirmations, across one or many locations. Built on SynthFlow and Twilio.',
+    h1: 'AI phone ordering for restaurants',
+    lead:
+      'An AI voice agent that answers your restaurant phone, takes the order, sends it to the kitchen as a ticket and confirms it by SMS, so staff are not pulled off the floor at peak hours.',
+    intro: [
+      'Missed and rushed phone orders cost restaurants money. Our voice ordering platform answers calls with SynthFlow, identifies the restaurant and menu, and turns each completed call into a structured order with its items.',
+      'Orders can print in the kitchen through PrintNode and trigger an SMS confirmation through Twilio. The platform supports multiple locations with separate staff roles, and customers can also order through a mobile app.',
+    ],
+    services: ['voice-ai-agents', 'full-stack-development', 'workflow-automation'],
+    caseStudies: ['restaurant-voice-ordering', 'hubspot-voice-lead-qualification', 'twilio-outbound-call-center'],
+    reasons: [
+      ['Orders, not voicemails', 'Every completed call becomes a structured order with items, ready for the kitchen, instead of a note someone has to decode.'],
+      ['Kitchen and customer handoff', 'Optional kitchen printing and SMS confirmations close the loop without staff stepping in.'],
+      ['Multi-location ready', 'One platform for several restaurants, each with its own menu context and staff roles.'],
+      ['Your menu, your rules', 'We set up the menu context and handoff rules with you, and update them as your menu changes.'],
+    ],
+    faq: [
+      { q: 'How does AI phone ordering work?', a: 'The customer calls your number and talks to the AI agent. When the order is complete, the call platform sends it to our backend, which saves the order and items, can print a kitchen ticket and sends the customer an SMS confirmation.' },
+      { q: 'Does it work for more than one location?', a: 'Yes. The platform is multi-tenant: each restaurant has its own menu context, and staff roles control who can see and manage orders.' },
+      { q: 'Can a customer still reach a person?', a: 'Yes. You decide when the agent hands the call to staff, for example for large orders, complaints or questions it cannot answer.' },
+      { q: 'How long does setup take?', a: 'Most voice AI projects take 2–4 weeks from discovery call to production, depending on your menu, ordering system and integrations.' },
+    ],
+  },
 ]
 
 export function getLandingPage(slug) {

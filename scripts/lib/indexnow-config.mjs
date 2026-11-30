@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { APPROVED_PUBLIC_PROJECTS } from '../../src/data/portfolioApprovedProjects.js'
 import { SERVICE_PAGES } from '../../src/data/servicePages.js'
 import { LANDING_PAGES } from '../../src/data/landingPages.js'
+import { GUIDES } from '../../src/data/guides.js'
 
 export const INDEXNOW = {
   endpoint: 'https://api.indexnow.org/indexnow',
@@ -77,6 +78,8 @@ export function buildEligibleUrls() {
     '/services',
     ...SERVICE_PAGES.map((p) => `/services/${p.slug}`),
     ...LANDING_PAGES.map((p) => `/${p.slug}`),
+    '/guides',
+    ...GUIDES.map((g) => `/guides/${g.slug}`),
     '/portfolio',
     '/work-history',
     ...caseStudies.map((p) => `/portfolio/${p.slug}`),

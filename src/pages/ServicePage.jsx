@@ -1,5 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import NotFound from './NotFound'
+import { GUIDES } from '../data/guides'
+import { LANDING_PAGES } from '../data/landingPages'
 import { FiArrowRight, FiCheck } from 'react-icons/fi'
 import SEOHead from '../components/SEOHead'
 import BookCallLink from '../components/BookCallLink'
@@ -20,6 +22,10 @@ export default function ServicePage() {
     .map((s) => getPublishedProjectBySlug(s))
     .filter((p) => p && isPublicationApproved(p))
   const others = SERVICE_PAGES.filter((p) => p.slug !== page.slug)
+  const related = [
+    ...GUIDES.filter((g) => g.service === page.slug).map((g) => ({ to: `/guides/${g.slug}`, label: g.shortTitle })),
+    ...LANDING_PAGES.filter((l) => l.services[0] === page.slug).map((l) => ({ to: `/${l.slug}`, label: l.name })),
+  ]
   const path = `/services/${page.slug}`
 
   return (
@@ -143,6 +149,21 @@ export default function ServicePage() {
             <div className="mt-6"><BookCallLink /></div>
           </div>
           <nav aria-label="Other services">
+            {related.length > 0 && (
+              <>
+                <h2 className="text-sm font-medium text-navy-primary">Related</h2>
+                <ul className="mb-8 mt-4 border-b border-border">
+                  {related.map((r) => (
+                    <li key={r.to} className="border-t border-border">
+                      <Link to={r.to} className="group flex items-center justify-between gap-4 py-3 text-navy-body hover:text-navy-primary">
+                        {r.label}
+                        <FiArrowRight className="text-navy-muted group-hover:text-cyan-hover" aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
             <h2 className="text-sm font-medium text-navy-primary">Other services</h2>
             <ul className="mt-4 border-b border-border">
               {others.map((p) => (

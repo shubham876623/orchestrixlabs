@@ -27,6 +27,8 @@ const Dashboard = lazy(() => import('./pages/Dashboard'))
 const StaffEditorial = lazy(() => import('./pages/StaffEditorial'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const LandingPage = lazy(() => import('./pages/LandingPage'))
+const Guides = lazy(() => import('./pages/Guides'))
+const Guide = lazy(() => import('./pages/Guide'))
 
 function RouteFallback() {
   return (
@@ -74,6 +76,8 @@ function AppInner() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/staff" element={<StaffEditorial />} />
             <Route path="/staff/*" element={<StaffEditorial />} />
+            <Route path="/guides" element={<Guides />} />
+            <Route path="/guides/:slug" element={<Guide />} />
             {LANDING_PAGES.map((p) => (
               <Route key={p.slug} path={`/${p.slug}`} element={<LandingPage page={p} />} />
             ))}

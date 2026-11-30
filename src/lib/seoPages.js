@@ -6,6 +6,7 @@
 import { SITE } from './site.js'
 import { SERVICE_PAGES } from '../data/servicePages.js'
 import { LANDING_PAGES } from '../data/landingPages.js'
+import { GUIDES } from '../data/guides.js'
 
 export const HOME_META_DESCRIPTION =
   'Orchestrix Labs is an AI automation agency building AI agents, voice AI, workflow automation and custom software for teams in India and worldwide.'
@@ -115,6 +116,27 @@ export const LANDING_SEO_PAGES = LANDING_PAGES.map((p) => ({
 }))
 
 PUBLIC_SEO_PAGES.push(...LANDING_SEO_PAGES)
+
+/** /guides index and /guides/<slug> articles, built from data/guides.js */
+export const GUIDE_SEO_PAGES = [
+  {
+    path: '/guides',
+    title: 'Guides: AI Agents, Voice AI and Automation',
+    description:
+      'Practical guides on AI voice agents, AI agents and workflow automation: costs, tool comparisons and how to plan a first project.',
+    h1: 'Guides',
+    lead: 'Straight answers to the questions teams ask before they build AI agents, voice AI or automation: what it costs, which tools to use and where to start.',
+  },
+  ...GUIDES.map((g) => ({
+    path: `/guides/${g.slug}`,
+    title: g.title,
+    description: g.description,
+    h1: g.h1,
+    lead: g.lead,
+  })),
+]
+
+PUBLIC_SEO_PAGES.push(...GUIDE_SEO_PAGES)
 
 const byPath = new Map(PUBLIC_SEO_PAGES.map((page) => [page.path, page]))
 
