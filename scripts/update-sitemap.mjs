@@ -6,6 +6,7 @@
 import { writeFileSync } from 'node:fs'
 import { APPROVED_PUBLIC_PROJECTS } from '../src/data/portfolioApprovedProjects.js'
 import { SERVICE_PAGES } from '../src/data/servicePages.js'
+import { LANDING_PAGES } from '../src/data/landingPages.js'
 
 const caseStudies = APPROVED_PUBLIC_PROJECTS.filter(
   (p) => p.publicationApproved === true && p.hasCaseStudy === true && p.slug
@@ -18,6 +19,7 @@ const urls = [
   ['https://orchestrixlabs.com/', 'weekly', '1.0'],
   ['https://orchestrixlabs.com/services', 'monthly', '0.9'],
   ...SERVICE_PAGES.map((p) => [`https://orchestrixlabs.com/services/${p.slug}`, 'monthly', '0.9']),
+  ...LANDING_PAGES.map((p) => [`https://orchestrixlabs.com/${p.slug}`, 'monthly', '0.9']),
   ['https://orchestrixlabs.com/portfolio', 'weekly', '0.9'],
   ['https://orchestrixlabs.com/work-history', 'weekly', '0.9'],
   ...caseStudies.map((p) => [`https://orchestrixlabs.com/portfolio/${p.slug}`, 'monthly', '0.8']),

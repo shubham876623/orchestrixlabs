@@ -5,9 +5,10 @@
  */
 import { SITE } from './site.js'
 import { SERVICE_PAGES } from '../data/servicePages.js'
+import { LANDING_PAGES } from '../data/landingPages.js'
 
 export const HOME_META_DESCRIPTION =
-  'Orchestrix Labs builds AI agents, automation, and custom software for real-world operations—voice AI, integrations, and full-stack delivery.'
+  'Orchestrix Labs is an AI automation agency building AI agents, voice AI, workflow automation and custom software for teams in India and worldwide.'
 
 /** @typedef {{ path: string, title: string, description: string, h1: string, lead: string, image?: string }} SeoPage */
 
@@ -15,7 +16,7 @@ export const HOME_META_DESCRIPTION =
 export const PUBLIC_SEO_PAGES = [
   {
     path: '/',
-    title: `Orchestrix Labs — ${SITE.slogan}`,
+    title: 'Orchestrix Labs | AI Automation Agency & AI Agent Development',
     description: HOME_META_DESCRIPTION,
     h1: `Orchestrix Labs — AI automation and custom software. ${SITE.slogan}`,
     lead:
@@ -23,9 +24,9 @@ export const PUBLIC_SEO_PAGES = [
   },
   {
     path: '/services',
-    title: 'Services',
+    title: 'AI Development & Automation Services',
     description:
-      'Orchestrix Labs delivers voice AI, machine learning, full-stack platforms, data automation, and workflow integrations for real operations.',
+      'AI development and automation services: AI agents, voice AI, n8n and Zapier workflow automation, web scraping and full-stack Python and React platforms.',
     h1: 'Capabilities that turn operations into dependable software systems',
     lead:
       'Voice AI, automation, custom platforms, and integrations—scoped for real business constraints and delivered with clear milestones.',
@@ -103,6 +104,17 @@ export const SERVICE_SEO_PAGES = SERVICE_PAGES.map((p) => ({
 }))
 
 PUBLIC_SEO_PAGES.push(...SERVICE_SEO_PAGES)
+
+/** /<slug> keyword landing pages, built from data/landingPages.js */
+export const LANDING_SEO_PAGES = LANDING_PAGES.map((p) => ({
+  path: `/${p.slug}`,
+  title: p.title,
+  description: p.description,
+  h1: p.h1,
+  lead: p.lead,
+}))
+
+PUBLIC_SEO_PAGES.push(...LANDING_SEO_PAGES)
 
 const byPath = new Map(PUBLIC_SEO_PAGES.map((page) => [page.path, page]))
 

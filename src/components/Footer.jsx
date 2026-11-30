@@ -22,6 +22,8 @@ const footerLinks = {
     { name: 'Full-Stack Development', path: '/services/full-stack-development' },
     { name: 'Web Scraping & Automation', path: '/services/web-scraping-data-pipelines' },
     { name: 'Workflow Automation', path: '/services/workflow-automation' },
+    { name: 'AI Automation Agency, India', path: '/ai-automation-agency-india' },
+    { name: 'AI Development, Chandigarh & Mohali', path: '/ai-development-company-chandigarh' },
   ],
 }
 

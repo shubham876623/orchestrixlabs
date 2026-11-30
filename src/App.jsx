@@ -7,6 +7,7 @@ import ChatWidget from './components/ChatWidget'
 import usePageTracking from './hooks/usePageTracking'
 import useClarity from './hooks/useClarity'
 import usePrivateAdminNavigation from './hooks/usePrivateAdminNavigation'
+import { LANDING_PAGES } from './data/landingPages'
 
 // Start homepage chunk fetch as soon as App evaluates (overlaps main-bundle parse/exec).
 const homePageImport = () => import('./pages/Home')
@@ -25,6 +26,7 @@ const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const StaffEditorial = lazy(() => import('./pages/StaffEditorial'))
 const NotFound = lazy(() => import('./pages/NotFound'))
+const LandingPage = lazy(() => import('./pages/LandingPage'))
 
 function RouteFallback() {
   return (
@@ -72,6 +74,9 @@ function AppInner() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/staff" element={<StaffEditorial />} />
             <Route path="/staff/*" element={<StaffEditorial />} />
+            {LANDING_PAGES.map((p) => (
+              <Route key={p.slug} path={`/${p.slug}`} element={<LandingPage page={p} />} />
+            ))}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

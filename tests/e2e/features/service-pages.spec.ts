@@ -41,6 +41,29 @@ test.describe('Service pages', () => {
   })
 })
 
+test.describe('Keyword landing pages', () => {
+  for (const [path, h1] of [
+    ['/ai-automation-agency-india', /AI automation agency in India/],
+    ['/ai-development-company-chandigarh', /AI development company in Chandigarh and Mohali/],
+  ] as const) {
+    test(`${path} renders with one H1, services, case studies and FAQ`, async ({ page }) => {
+      await page.goto(path)
+      await expect(page.locator('h1')).toHaveCount(1)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(h1)
+      await expect(page.locator('a[href^="/services/"]').first()).toBeVisible()
+      await expect(page.locator('a[href^="/portfolio/"]').first()).toBeAttached()
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /^index/)
+      await expect(page.locator(`link[rel="canonical"]`)).toHaveAttribute('href', `https://orchestrixlabs.com${path}`)
+    })
+  }
+
+  test('footer links to both landing pages', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.locator('footer a[href="/ai-automation-agency-india"]')).toBeAttached()
+    await expect(page.locator('footer a[href="/ai-development-company-chandigarh"]')).toBeAttached()
+  })
+})
+
 test.describe('Contact buttons', () => {
   test('WhatsApp and call buttons link to the team number', async ({ page }) => {
     await page.goto('/services/voice-ai-agents')

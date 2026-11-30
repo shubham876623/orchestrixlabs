@@ -2,6 +2,8 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { APPROVED_PUBLIC_PROJECTS } from '../../src/data/portfolioApprovedProjects.js'
+import { SERVICE_PAGES } from '../../src/data/servicePages.js'
+import { LANDING_PAGES } from '../../src/data/landingPages.js'
 
 export const INDEXNOW = {
   endpoint: 'https://api.indexnow.org/indexnow',
@@ -73,6 +75,8 @@ export function buildEligibleUrls() {
   const paths = [
     '/',
     '/services',
+    ...SERVICE_PAGES.map((p) => `/services/${p.slug}`),
+    ...LANDING_PAGES.map((p) => `/${p.slug}`),
     '/portfolio',
     '/work-history',
     ...caseStudies.map((p) => `/portfolio/${p.slug}`),

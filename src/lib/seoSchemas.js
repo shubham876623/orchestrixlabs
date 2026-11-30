@@ -80,13 +80,6 @@ export function professionalServiceSchema() {
         itemOffered: { '@type': 'Service', name, provider: { '@id': `${SITE.url}/#organization` } },
       })),
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '5',
-      bestRating: '5',
-      ratingCount: '133',
-      reviewCount: '133',
-    },
     sameAs: Object.entries(SOCIAL)
       .filter(([key]) => key !== 'instagramHandle')
       .map(([, url]) => url),
