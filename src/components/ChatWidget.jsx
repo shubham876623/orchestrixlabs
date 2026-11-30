@@ -310,18 +310,19 @@ export default function ChatWidget() {
       <div className={`fixed right-5 z-50 flex flex-col items-end gap-3 ${cookieBar ? 'bottom-36 sm:bottom-20' : 'bottom-5'}`}>
         {!open && (
           <>
-            <a
-              href={waHref} target="_blank" rel="noopener noreferrer"
-              aria-label={`Chat on WhatsApp (${SITE.phoneDisplay})`} title="Chat on WhatsApp"
-              className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(15,23,42,0.18)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent focus-visible:ring-offset-2"
-            >
-              <FaWhatsapp size={26} aria-hidden="true" />
-            </a>
-            <div ref={phoneRef} className="relative">
+            <div ref={phoneRef} className="relative flex flex-col items-center rounded-full border border-border bg-paper-elevated p-1 shadow-[0_8px_24px_-8px_rgba(15,23,42,0.18)]">
+              <a
+                href={waHref} target="_blank" rel="noopener noreferrer"
+                aria-label={`Chat on WhatsApp (${SITE.phoneDisplay})`} title="Chat on WhatsApp"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#128C4B] transition-colors hover:bg-paper-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent"
+              >
+                <FaWhatsapp size={21} aria-hidden="true" />
+              </a>
+              <span className="my-0.5 h-px w-5 bg-border" aria-hidden="true" />
               {phoneOpen && (
                 <div
                   id={phoneCardId} role="dialog" aria-label="Phone number"
-                  className="absolute right-14 top-1/2 w-60 -translate-y-1/2 rounded-xl border border-border bg-paper-elevated p-3 shadow-[0_8px_24px_rgba(15,23,42,0.12)]"
+                  className="absolute bottom-0 right-14 w-60 rounded-xl border border-border bg-paper-elevated p-3 shadow-[0_8px_24px_rgba(15,23,42,0.12)]"
                 >
                   <p className="text-xs text-navy-muted">Call or WhatsApp</p>
                   <p className="mt-0.5 font-mono text-base font-medium tabular-nums text-navy-primary">{SITE.phoneDisplay}</p>
@@ -342,9 +343,9 @@ export default function ChatWidget() {
                 type="button" onClick={() => setPhoneOpen((v) => !v)}
                 aria-expanded={phoneOpen} aria-controls={phoneOpen ? phoneCardId : undefined}
                 aria-label={`Phone: ${SITE.phoneDisplay}`} title={SITE.phoneDisplay}
-                className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-border bg-paper-elevated text-navy-primary shadow-[0_8px_24px_rgba(15,23,42,0.12)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent focus-visible:ring-offset-2"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-navy-primary transition-colors hover:bg-paper-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent"
               >
-                <FiPhone size={20} aria-hidden="true" />
+                <FiPhone size={18} aria-hidden="true" />
               </button>
             </div>
           </>
@@ -354,10 +355,11 @@ export default function ChatWidget() {
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-controls={open ? panelId : undefined}
-          className="inline-flex h-12 items-center gap-2 rounded-full bg-navy-primary px-5 text-sm font-medium text-white shadow-[0_8px_24px_rgba(15,23,42,0.18)] transition-colors hover:bg-cyan-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent focus-visible:ring-offset-2"
+          aria-label={open ? 'Close' : 'Ask a question'}
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-navy-primary px-3.5 text-sm font-medium text-white shadow-[0_8px_24px_-8px_rgba(15,23,42,0.35)] transition-colors hover:bg-cyan-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent focus-visible:ring-offset-2 sm:px-5"
         >
           {open ? <FiX size={18} aria-hidden="true" /> : <FiMessageSquare size={18} aria-hidden="true" />}
-          {open ? 'Close' : 'Ask a question'}
+          <span className="hidden sm:inline">{open ? 'Close' : 'Ask a question'}</span>
         </button>
       </div>
     </>

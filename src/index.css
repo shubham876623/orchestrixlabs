@@ -64,27 +64,25 @@
   .btn-primary {
     @apply relative inline-flex items-center justify-center gap-2
            px-5 py-2.5 rounded-lg
-           bg-cyan-hover text-white text-[0.9375rem] font-semibold tracking-[-0.005em]
-           border border-[#0B5F75]
-           shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_1px_2px_rgba(15,23,42,0.18)]
-           transition-[background-color,box-shadow,transform] duration-150
-           hover:bg-[#0B5F75] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_4px_12px_-2px_rgba(14,116,144,0.45)]
-           active:translate-y-px active:shadow-[inset_0_1px_2px_rgba(15,23,42,0.25)]
+           bg-cyan-hover text-white text-[0.9375rem] font-medium
+           border border-transparent
+           transition-[background-color,transform] duration-150 ease-out
+           hover:bg-[#0B5F75]
+           active:scale-[0.98]
            focus-visible:outline-none focus-visible:ring-2
            focus-visible:ring-cyan-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper-base
-           disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0;
+           disabled:opacity-60 disabled:cursor-not-allowed disabled:scale-100;
   }
 
   .btn-secondary,
   .btn-outline {
     @apply relative inline-flex items-center justify-center gap-2
            px-5 py-2.5 rounded-lg
-           bg-paper-elevated text-navy-primary text-[0.9375rem] font-semibold tracking-[-0.005em]
+           bg-paper-elevated text-navy-primary text-[0.9375rem] font-medium
            border border-border-strong
-           shadow-xs
-           transition-[border-color,color,box-shadow,transform] duration-150
-           hover:border-navy-primary hover:shadow-sm
-           active:translate-y-px
+           transition-[border-color,background-color,transform] duration-150 ease-out
+           hover:border-navy-secondary
+           active:scale-[0.98]
            focus-visible:outline-none focus-visible:ring-2
            focus-visible:ring-cyan-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper-base
            disabled:opacity-60 disabled:cursor-not-allowed;
@@ -92,6 +90,15 @@
 
   .btn-lg {
     @apply px-6 py-3 text-base;
+  }
+
+  /* Hero call trace: one staggered reveal on load (rows stay in the HTML for crawlers). */
+  .trace-row {
+    animation: trace-in 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .trace-bar {
+    transform-origin: bottom;
+    animation: trace-bar 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
   .btn-ghost {
@@ -106,7 +113,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .btn-primary, .btn-secondary, .btn-outline { @apply transition-none active:translate-y-0; }
+    .btn-primary, .btn-secondary, .btn-outline { @apply transition-none active:scale-100; }
   }
 
   /* Legacy page-structure classes still used by several pages, restyled for the paper theme. */
@@ -127,10 +134,9 @@
   .card {
     @apply bg-paper-elevated 
            border border-border 
-           rounded-xl 
-           shadow-sm
-           transition-all duration-200
-           hover:border-cyan-accent hover:shadow-md;
+           rounded-xl
+           transition-colors duration-150
+           hover:border-border-strong;
   }
 
   .card-flat {
@@ -183,8 +189,8 @@
   /* Section headings */
   .section-heading {
     @apply font-sans text-3xl sm:text-4xl
-           font-medium text-navy-primary 
-           tracking-tight leading-tight;
+           font-medium text-navy-primary
+           tracking-[-0.02em] leading-tight text-balance;
   }
 
   .section-subheading {
@@ -257,6 +263,16 @@
     @apply focus-visible:outline-none focus-visible:ring-2 
            focus-visible:ring-cyan-accent focus-visible:ring-offset-2;
   }
+}
+
+@keyframes trace-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes trace-bar {
+  from { transform: scaleY(0.15); }
+  to { transform: none; }
 }
 
 /* ============================================================

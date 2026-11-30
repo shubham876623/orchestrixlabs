@@ -5,16 +5,16 @@ export const services = [
     title: 'Voice AI & Chatbots',
     tagline: 'Conversational systems that qualify, route, and follow through',
     description:
-      'We design voice AI agents and chatbots that handle real business conversations—from inbound qualification to support handoff—using telephony APIs, LLMs, and reliable orchestration rather than demo scripts.',
+      'We design voice AI agents and chatbots that handle real business conversations, from inbound qualification to support handoff, using telephony APIs, LLMs, and reliable orchestration rather than demo scripts.',
     features: [
       'AI voice agents via Twilio, Retell.ai & SynthFlow',
-      'GPT-4 powered conversational flows with function calling',
+      'LLM conversation flows with function calling',
       'Calendar booking, CRM logging and SMS follow-ups',
       'Multi-language and bilingual support',
       'Human handoff and voicemail fallback',
       'Production-minded deployment and handoff',
     ],
-    tools: ['Twilio', 'Retell.ai', 'SynthFlow', 'OpenAI GPT-4', 'FastAPI', 'Supabase'],
+    tools: ['Twilio', 'Retell.ai', 'SynthFlow', 'OpenAI', 'FastAPI', 'Supabase'],
     color: 'from-violet-500 to-purple-600',
     accent: 'violet',
   },
@@ -24,7 +24,7 @@ export const services = [
     title: 'Machine Learning & AI',
     tagline: 'Applied AI grounded in your workflows and data',
     description:
-      'From RAG document assistants to computer-vision pipelines, we build AI systems tied to concrete operational outcomes—with clear boundaries between shipped capability and exploration.',
+      'From RAG document assistants to computer-vision pipelines, we build AI systems tied to concrete operational outcomes, with clear boundaries between shipped capability and exploration.',
     features: [
       'RAG (Retrieval-Augmented Generation) systems with FAISS & LangChain',
       'Custom model training and fine-tuning',
@@ -43,7 +43,7 @@ export const services = [
     title: 'Full-Stack Development',
     tagline: 'Durable platforms with clean architecture',
     description:
-      'End-to-end web products with Python backends and modern React frontends—architected for maintainability, clear APIs, and deployment practices suited to long-lived business software.',
+      'End-to-end web products with Python backends and modern React frontends, architected for maintainability, clear APIs, and deployment practices suited to long-lived business software.',
     features: [
       'Django, FastAPI & Flask backends',
       'React + Vite frontend with Tailwind CSS',
@@ -81,7 +81,7 @@ export const services = [
     title: 'Workflow Automation & Integration',
     tagline: 'Connect tools. Remove operational drag.',
     description:
-      'We integrate CRMs, inboxes, calendars, and internal APIs—then automate the repetitive paths with n8n, Zapier, or custom Python—so your team spends time on decisions, not copy-paste.',
+      'We integrate CRMs, inboxes, calendars, and internal APIs, then automate the repetitive paths with n8n, Zapier, or custom Python, so your team spends time on decisions, not copy-paste.',
     features: [
       'n8n and Zapier workflow design and deployment',
       'CRM, email and calendar automations',
@@ -100,7 +100,7 @@ export const process = [
   {
     step: '01',
     title: 'Discovery call',
-    description: 'We understand your goals, requirements, and constraints. You get a clear project breakdown and timeline — no surprises.',
+    description: 'We understand your goals, requirements, and constraints. You get a clear project breakdown and timeline with no surprises.',
   },
   {
     step: '02',

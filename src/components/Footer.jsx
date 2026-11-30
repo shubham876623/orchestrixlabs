@@ -43,9 +43,9 @@ export default function Footer() {
       <div className="container py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           <div className="md:col-span-2">
-            <BrandLogo variant="nav" className="mb-4" imgClassName="h-9" />
+            <BrandLogo variant="nav" className="mb-4" />
             <p className="text-navy-secondary text-sm leading-relaxed max-w-sm">
-              {SITE.positioning} Voice AI, automation, custom software, and integrations—
+              {SITE.positioning} Voice AI, automation, custom software, and integrations,
               delivered with production discipline.
             </p>
             <div className="mt-4 space-y-2">

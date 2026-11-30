@@ -4,7 +4,7 @@ import { FiCheck } from 'react-icons/fi'
 const targetClients = [
   {
     type: 'B2B SaaS companies',
-    description: 'Adding AI features to existing products—voice assistants, smart search, automated workflows.',
+    description: 'Adding AI features to existing products: voice assistants, smart search, automated workflows.',
     examples: [
       'Customer support chatbots',
       'Voice-based CRM data entry',
@@ -13,7 +13,7 @@ const targetClients = [
   },
   {
     type: 'Field operations teams',
-    description: 'Mobile tools for teams working on-site—inspection apps, offline-first systems, real-time sync.',
+    description: 'Mobile tools for teams working on-site: inspection apps, offline-first systems, real-time sync.',
     examples: [
       'Field technician scheduling systems',
       'Offline data collection apps',

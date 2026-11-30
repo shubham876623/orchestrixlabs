@@ -2,7 +2,7 @@ const steps = [
   {
     number: '01',
     title: 'Discovery and planning',
-    description: 'We start by understanding your business needs, existing systems, and integration requirements. No generic proposals—we map your actual workflows.',
+    description: 'We start by understanding your business needs, existing systems, and integration requirements. No generic proposals: we map your actual workflows.',
     duration: '1–2 weeks',
   },
   {
@@ -27,24 +27,24 @@ const steps = [
 
 export default function HowWeWork() {
   return (
-    <section className="section bg-paper-subtle">
+    <section className="section bg-dark-section text-dark-text">
       <div className="container">
-        <div className="mb-12">
-          <h2 className="section-heading mb-4">How we work</h2>
-          <p className="section-subheading">
+        <div className="mb-12 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-end">
+          <h2 className="text-3xl font-medium tracking-[-0.02em] text-white sm:text-4xl">How we work</h2>
+          <p className="text-lg leading-relaxed text-dark-muted">
             Four stages from first call to production. You see working software at every milestone.
           </p>
         </div>
 
-        <ol className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-2">
+        <ol className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((step) => (
-            <li key={step.number} className="bg-paper-elevated p-6 sm:p-8">
-              <div className="flex items-baseline justify-between gap-4 font-mono text-xs text-navy-muted">
-                <span>{step.number}</span>
-                <span className="tabular-nums">{step.duration}</span>
+            <li key={step.number} className="flex flex-col bg-dark-section p-6 sm:p-8">
+              <div className="flex items-baseline justify-between gap-4 text-sm">
+                <span className="font-mono text-cyan-muted">{step.number}</span>
+                <span className="tabular-nums text-dark-muted">{step.duration}</span>
               </div>
-              <h3 className="mt-4 text-lg font-medium text-navy-primary">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-navy-secondary">{step.description}</p>
+              <h3 className="mt-8 text-lg font-medium text-white">{step.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-dark-muted">{step.description}</p>
             </li>
           ))}
         </ol>

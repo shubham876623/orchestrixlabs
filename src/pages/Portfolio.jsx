@@ -1,7 +1,7 @@
-﻿import { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
-import { FiArrowRight, FiSearch } from 'react-icons/fi'
+import { FiSearch } from 'react-icons/fi'
 import SEOHead from '../components/SEOHead'
 import DraftPreviewBanner from '../components/portfolio/DraftPreviewBanner'
 import CategoryTabs from '../components/portfolio/CategoryTabs'
@@ -157,15 +157,15 @@ export default function Portfolio() {
             {...fade(0.08)}
             className="mt-4 max-w-2xl text-base leading-relaxed text-navy-body sm:mt-5 sm:text-lg"
           >
-            {allCards.length} curated engagements across voice AI, agents, automation, SaaS, CRM, and data systems —
+            {allCards.length} curated engagements across voice AI, agents, automation, SaaS, CRM and data systems,
             including {caseStudyCount} full case studies. Nothing is published without editorial approval.
           </motion.p>
           <motion.div {...fade(0.12)} className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
             <Link to="/contact" className="btn-primary">
-              Request Consultation <FiArrowRight />
+              Request a consultation
             </Link>
             <Link to="/work-history" className="btn-outline">
-              Browse Work History
+              Browse work history
             </Link>
           </motion.div>
 
@@ -175,7 +175,7 @@ export default function Portfolio() {
           >
             <p>
               <span className="font-semibold text-navy-primary">Founder credentials</span>
-              {' '}({SITE.founder}) — Top Rated on Upwork · {STATS.jss} Job Success · {SITE.founderExperienceYears}+ years engineering experience
+              {' '}({SITE.founder}): Top Rated on Upwork · {STATS.jss} Job Success · {SITE.founderExperienceYears}+ years engineering experience
             </p>
             <a
               href={SOCIAL.upwork}

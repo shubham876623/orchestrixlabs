@@ -1,10 +1,10 @@
-﻿import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { FiArrowRight } from 'react-icons/fi'
 
 const VARIANTS = {
   similar: {
     title: 'Discuss a similar project',
-    body: 'Share the workflow you want automated. We respond with a practical scope — no inflated promises.',
+    body: 'Share the workflow you want automated. We respond with a practical scope and no inflated promises.',
     cta: 'Discuss a similar project',
   },
   consultation: {
@@ -20,7 +20,7 @@ const VARIANTS = {
   },
   voice: {
     title: 'Talk about your voice AI requirements',
-    body: 'From inbound qualification to multi-tenant ordering — we build telephony systems with human-reviewed controls.',
+    body: 'From inbound qualification to multi-tenant ordering, we build telephony systems with human-reviewed controls.',
     cta: 'Discuss voice AI',
   },
 }
@@ -40,18 +40,18 @@ export default function ConsultationCTA({
   return (
     <aside
       className={[
-        'border border-border bg-paper-subtle',
-        compact ? 'p-5 sm:p-6' : 'p-6 sm:p-8',
+        'rounded-2xl border border-border bg-paper-elevated',
+        compact ? 'p-6 sm:p-8' : 'p-8 sm:p-12',
         className,
       ].join(' ')}
     >
-      <h2 className="text-navy-primary font-bold text-xl sm:text-2xl">
+      <h2 className="text-2xl font-medium tracking-[-0.02em] text-navy-primary sm:text-3xl">
         {config.title}
       </h2>
       <p className="mt-3 max-w-xl text-sm leading-relaxed text-navy-body sm:text-base">
         {config.body}
       </p>
-      <Link to={to} className="btn-primary mt-5">
+      <Link to={to} className="btn-primary btn-lg mt-8">
         {config.cta} <FiArrowRight aria-hidden="true" />
       </Link>
     </aside>

@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { FiArrowRight } from 'react-icons/fi'
 import BookCallLink from '../components/BookCallLink'
 import SEOHead from '../components/SEOHead'
@@ -22,19 +22,19 @@ const fallbackTestimonials = [
   { client_name: 'Verified Upwork Client', client_role: 'AI & Full-Stack Development', rating: 5, quote: 'Experienced coder for AI related projects offering full stack development, great communicator and cooperator.' },
 ]
 
-const TRUST = [
-  'Top Rated on Upwork',
-  `${STATS.jss} Job Success`,
-  `${SITE.founderExperienceYears}+ years`,
-  `Reply within ${SITE.responseTime}`,
+const PROOF = [
+  ['Top Rated', 'on Upwork'],
+  [STATS.jss, 'Job Success on Upwork'],
+  [`${SITE.founderExperienceYears}+ years`, 'shipping production software'],
+  [STATS.response, 'reply to every inquiry'],
 ]
 
 function Hero() {
   return (
-    <section className="border-b border-border pb-16 pt-28 sm:pt-32 lg:pb-24">
-      <div className="container grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-16">
+    <section className="border-b border-border pb-14 pt-28 sm:pt-32 lg:pb-16 lg:pt-36">
+      <div className="container grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-16">
         <div>
-          <h1 className="max-w-2xl text-4xl font-medium leading-[1.06] tracking-[-0.03em] text-navy-primary text-balance sm:text-5xl lg:text-[3.25rem]">
+          <h1 className="max-w-2xl text-4xl font-medium leading-[1.05] tracking-[-0.035em] text-navy-primary text-balance sm:text-5xl lg:text-[3.5rem]">
             Voice agents, CRM automation and AI systems your team can run in production
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-secondary">
@@ -47,16 +47,19 @@ function Hero() {
               See case studies
             </Link>
           </div>
-          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[13px] text-navy-muted" aria-label="Track record">
-            {TRUST.map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <span className="h-1 w-1 rounded-full bg-navy-disabled" aria-hidden="true" />
-                {item}
-              </li>
-            ))}
-          </ul>
         </div>
         <CallTrace />
+      </div>
+      <div className="container mt-14 lg:mt-20">
+        <dl className="grid grid-cols-2 gap-x-8 gap-y-6 border-t border-border pt-8 md:grid-cols-4" aria-label="Track record">
+          {PROOF.map(([value, label]) => (
+            <div key={label}>
+              <dt className="sr-only">{label}</dt>
+              <dd className="text-2xl font-medium tracking-[-0.02em] text-navy-primary tabular-nums">{value}</dd>
+              <dd className="mt-1 text-sm text-navy-muted">{label}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )
@@ -65,7 +68,7 @@ function Hero() {
 function SectionHead({ title, to, linkLabel }) {
   return (
     <div className="mb-8 flex items-end justify-between gap-4">
-      <h2 className="text-2xl font-semibold tracking-tight text-navy-primary sm:text-3xl">{title}</h2>
+      <h2 className="section-heading">{title}</h2>
       {to && (
         <Link to={to} className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-accent hover:text-cyan-hover">
           {linkLabel} <FiArrowRight aria-hidden="true" />
@@ -77,7 +80,7 @@ function SectionHead({ title, to, linkLabel }) {
 
 function ServicesPreview() {
   return (
-    <section className="section-shell">
+    <section className="pt-16 sm:pt-20">
       <div className="container">
         <SectionHead title="What we build" to="/services" linkLabel="All services" />
         <ul className="border-b border-border">
@@ -148,15 +151,26 @@ function Testimonials() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {fallbackTestimonials.map((testimonial) => (
-            <figure key={testimonial.client_role} className="card flex flex-col p-6">
-              <blockquote className="flex-1 text-sm leading-relaxed text-navy-body">“{testimonial.quote}”</blockquote>
-              <figcaption className="mt-5 border-t border-border pt-4 font-mono text-xs text-navy-muted">
-                {testimonial.client_role} · Upwork · {testimonial.rating}.0
-              </figcaption>
-            </figure>
-          ))}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+          <figure className="flex flex-col justify-between rounded-2xl bg-navy-primary p-8 text-white sm:p-10">
+            <blockquote className="text-xl leading-relaxed tracking-[-0.01em] sm:text-2xl">
+              “{fallbackTestimonials[1].quote}”
+            </blockquote>
+            <figcaption className="mt-8 flex items-center justify-between gap-4 border-t border-white/10 pt-5 text-sm text-dark-muted">
+              <span>{fallbackTestimonials[1].client_role}, verified Upwork client</span>
+              <span className="tabular-nums" aria-label="Rated 5 out of 5">5.0</span>
+            </figcaption>
+          </figure>
+          <div className="grid gap-6">
+            {fallbackTestimonials.filter((_, i) => i !== 1).map((testimonial) => (
+              <figure key={testimonial.client_role} className="flex flex-col rounded-2xl border border-border bg-paper-elevated p-6">
+                <blockquote className="flex-1 leading-relaxed text-navy-body">“{testimonial.quote}”</blockquote>
+                <figcaption className="mt-4 text-sm text-navy-muted">
+                  {testimonial.client_role}, verified Upwork client
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
         <div className="mt-10">
           <a

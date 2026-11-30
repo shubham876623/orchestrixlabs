@@ -6,8 +6,9 @@ const ASSETS = {
 }
 
 /**
- * Official Orchestrix Labs brand mark — dark-theme primary.
- * - nav/footer: full wordmark (icon + Orchestrix LABS)
+ * Orchestrix Labs logo.
+ * - nav/footer: the brand mark plus the name set as live text, so it stays sharp at nav size
+ *   (the exported wordmark SVG has wide padding and hairline details that blur below ~60px tall)
  * - mark: icon only (compact / admin)
  */
 export default function BrandLogo({
@@ -18,33 +19,43 @@ export default function BrandLogo({
   link = true,
 }) {
   const isMark = variant === 'mark'
-  const src = isMark ? ASSETS.mark : ASSETS.wordmark
-  const img = (
+  const content = isMark ? (
     <img
-      src={src}
+      src={ASSETS.mark}
       alt="Orchestrix Labs"
-      width={isMark ? 36 : 168}
-      height={isMark ? 36 : 77}
-      className={
-        isMark
-          ? `h-9 w-9 shrink-0 object-contain ${imgClassName}`
-          : `h-11 w-auto sm:h-12 shrink-0 object-contain object-left ${imgClassName}`
-      }
+      width={36}
+      height={36}
+      className={`h-9 w-9 shrink-0 object-contain ${imgClassName}`}
       decoding="async"
     />
+  ) : (
+    <span className="inline-flex items-center gap-2.5">
+      <img
+        src={ASSETS.mark}
+        alt=""
+        aria-hidden="true"
+        width={36}
+        height={33}
+        className={`h-8 w-auto shrink-0 ${imgClassName}`}
+        decoding="async"
+      />
+      <span className="text-[1.0625rem] font-semibold tracking-[-0.01em] text-navy-primary">
+        Orchestrix <span className="font-normal text-navy-secondary">Labs</span>
+      </span>
+    </span>
   )
 
   if (!link) {
-    return <span className={`inline-flex items-center ${className}`}>{img}</span>
+    return <span className={`inline-flex items-center ${className}`}>{content}</span>
   }
 
   return (
     <Link
       to={to}
-      className={`inline-flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg ${className}`}
+      className={`inline-flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent ${className}`}
       aria-label="Orchestrix Labs home"
     >
-      {img}
+      {content}
     </Link>
   )
 }
