@@ -8,6 +8,7 @@
 - **Company**: Orchestrix Labs
 - **Website**: https://orchestrixlabs.com
 - **Email**: contact@orchestrixlabs.com
+- **Legal name**: Orchestrix Labs Private Limited (CIN U62099PB2026PTC070642), incorporated in India in 2026
 - **Location**: C157, Phase 7, Industrial Area, Mohali, Punjab, India (serving clients worldwide)
 - **Privacy Policy**: https://orchestrixlabs.com/privacy-policy
 - **Privacy contact**: shubham@orchestrixlabs.com

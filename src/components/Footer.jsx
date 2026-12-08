@@ -105,6 +105,7 @@ export default function Footer() {
             <p className="text-navy-secondary text-sm">
               &copy; {new Date().getFullYear()} {SITE.legalName}. All rights reserved.
             </p>
+            <p className="text-navy-muted text-xs mt-1">{SITE.legalName} | CIN: {SITE.cin}</p>
             <p className="text-navy-muted text-xs mt-1">{SITE.jurisdiction}</p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">

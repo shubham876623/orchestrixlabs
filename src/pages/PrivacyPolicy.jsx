@@ -113,7 +113,7 @@ export default function PrivacyPolicy() {
                   Introduction and scope
                 </SectionHeading>
                 <p>
-                  Orchestrix Labs (&quot;Orchestrix Labs&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) provides AI development
+                  {SITE.legalName} (&quot;Orchestrix Labs&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) provides AI development
                   and AI agents, business process automation, custom software development, SaaS development,
                   web and mobile application development, CRM and API integrations, IT consulting, and related
                   technology services.
@@ -145,6 +145,12 @@ export default function PrivacyPolicy() {
                   Who we are and how to contact us
                 </SectionHeading>
                 <ul className="list-disc space-y-2 pl-5 text-navy-body">
+                  <li>
+                    <span className="text-navy-secondary">Legal name:</span> {SITE.legalName}
+                  </li>
+                  <li>
+                    <span className="text-navy-secondary">CIN:</span> {SITE.cin}
+                  </li>
                   <li>
                     <span className="text-navy-secondary">Brand / trading name:</span> Orchestrix Labs
                   </li>
@@ -178,11 +184,6 @@ export default function PrivacyPolicy() {
                     </a>
                   </li>
                 </ul>
-                <p className="rounded-xl border border-status-warning/40 bg-status-warning-bg px-4 py-3 text-sm text-status-warning">
-                  Registered legal entity name, company registration number, and registered office status are
-                  subject to confirmation and are not stated as final facts in this Policy. If you need formal
-                  contracting details, contact us before relying on this page for incorporation status.
-                </p>
               </section>
 
               <section className="space-y-4" aria-labelledby="information-we-collect">

@@ -10,6 +10,7 @@ import {
   SiOpenai, SiDocker, SiPostgresql,
   SiMysql, SiSelenium, SiTailwindcss,
 } from 'react-icons/si'
+import { SITE } from '../lib/site'
 import SEOHead from '../components/SEOHead'
 import { getSeoPage } from '../lib/seoPages'
 
@@ -122,7 +123,7 @@ export default function About() {
                   Orchestrix Labs was founded with a single mission: make enterprise-grade AI
                   accessible to ambitious businesses of every size. We combine deep Python & AI
                   expertise — honed across production AI and software engagements — with the structured delivery
-                  process that serious engagements demand.
+                  process that serious engagements demand. {SITE.legalName} was incorporated in India in 2026.
                 </motion.p>
                 <motion.p variants={fadeUp} custom={3}>
                   From healthcare AI assistants to restaurant voice ordering systems, our work

@@ -1,6 +1,7 @@
 export const SITE = {
   name: 'Orchestrix Labs',
-  legalName: 'Orchestrix Labs',
+  legalName: 'Orchestrix Labs Private Limited',
+  cin: 'U62099PB2026PTC070642',
   tagline: 'AI-Powered Software Development',
   /** Primary brand slogan — locked 2026-11-13 */
   slogan: 'Engineering Intelligence. Automating Growth.',
@@ -30,7 +31,7 @@ export const SITE = {
     formatted: 'C157, Phase 7, Industrial Area, Mohali, Punjab, India',
   },
   jurisdiction: 'Mohali, Punjab, India',
-  founded: '2019',
+  founded: '2026',
   ogImage: 'https://orchestrixlabs.com/og-image.jpg',
   /** Official dark mark — Organization schema / SEO */
   logo: 'https://orchestrixlabs.com/brand/logo-mark-dark.png',
