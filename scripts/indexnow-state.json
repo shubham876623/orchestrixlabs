@@ -1,57 +1,57 @@
 {
   "version": 1,
   "host": "orchestrixlabs.com",
-  "updatedAt": "2026-11-30T09:59:32.513Z",
+  "updatedAt": "2026-12-08T15:21:52.139Z",
   "lastResponse": {
     "status": 200,
-    "at": "2026-11-30T09:59:32.513Z",
-    "count": 3
+    "at": "2026-12-08T15:21:52.139Z",
+    "count": 18
   },
   "entries": {
     "https://orchestrixlabs.com/": {
-      "fingerprint": "3c74de0609f47909b9f783ba55b79075c35b58c406ad78a595ef069ae3d4d989"
+      "fingerprint": "503062c38b753846ee7c62a7b2d1b4bd36254679657b5a05921462c0b4f851fe"
     },
     "https://orchestrixlabs.com/services": {
-      "fingerprint": "be8252ee027245e4ed7b9525775ad0491c6e2d9b5c9e44983ae2946849c3a35b"
+      "fingerprint": "ad7ca61dfc47ab659f0e327bd7128ccc8c550745c2fd498f47dfd36b5560606d"
     },
     "https://orchestrixlabs.com/services/voice-ai-agents": {
-      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
+      "fingerprint": "b01e6a1407753c29698a21f1b754930da78e35c196fc3a2815051c635f93c83a"
     },
     "https://orchestrixlabs.com/services/ai-agents-rag": {
-      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
+      "fingerprint": "b01e6a1407753c29698a21f1b754930da78e35c196fc3a2815051c635f93c83a"
     },
     "https://orchestrixlabs.com/services/full-stack-development": {
-      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
+      "fingerprint": "b01e6a1407753c29698a21f1b754930da78e35c196fc3a2815051c635f93c83a"
     },
     "https://orchestrixlabs.com/services/web-scraping-data-pipelines": {
-      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
+      "fingerprint": "b01e6a1407753c29698a21f1b754930da78e35c196fc3a2815051c635f93c83a"
     },
     "https://orchestrixlabs.com/services/workflow-automation": {
-      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
+      "fingerprint": "b01e6a1407753c29698a21f1b754930da78e35c196fc3a2815051c635f93c83a"
     },
     "https://orchestrixlabs.com/ai-automation-agency-india": {
-      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
+      "fingerprint": "b01e6a1407753c29698a21f1b754930da78e35c196fc3a2815051c635f93c83a"
     },
     "https://orchestrixlabs.com/ai-development-company-chandigarh": {
-      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
+      "fingerprint": "b01e6a1407753c29698a21f1b754930da78e35c196fc3a2815051c635f93c83a"
     },
     "https://orchestrixlabs.com/hubspot-automation-services": {
-      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
+      "fingerprint": "b01e6a1407753c29698a21f1b754930da78e35c196fc3a2815051c635f93c83a"
     },
     "https://orchestrixlabs.com/twilio-synthflow-voice-ai-development": {
-      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
+      "fingerprint": "b01e6a1407753c29698a21f1b754930da78e35c196fc3a2815051c635f93c83a"
     },
     "https://orchestrixlabs.com/ai-phone-ordering-for-restaurants": {
-      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
+      "fingerprint": "b01e6a1407753c29698a21f1b754930da78e35c196fc3a2815051c635f93c83a"
     },
     "https://orchestrixlabs.com/guides": {
-      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
+      "fingerprint": "b01e6a1407753c29698a21f1b754930da78e35c196fc3a2815051c635f93c83a"
     },
     "https://orchestrixlabs.com/guides/ai-voice-agent-cost": {
-      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
+      "fingerprint": "b01e6a1407753c29698a21f1b754930da78e35c196fc3a2815051c635f93c83a"
     },
     "https://orchestrixlabs.com/guides/n8n-vs-zapier": {
-      "fingerprint": "d01d6c9f1ba3adf0b446c7cdc07c0ddca420b08e89aee270d0eb4ce11ebe08e2"
+      "fingerprint": "b01e6a1407753c29698a21f1b754930da78e35c196fc3a2815051c635f93c83a"
     },
     "https://orchestrixlabs.com/portfolio": {
       "fingerprint": "67137041cad2d67aea0c130ca176018a4465ca262f594c601a468ced70d7592a"
@@ -90,16 +90,16 @@
       "fingerprint": "97c85f824f235d890bc05b9b2f6b56d6d57eb0ea8c4dd45ae410ddc6a568488e"
     },
     "https://orchestrixlabs.com/about": {
-      "fingerprint": "bde3d683b749838b564d2bda05443f5c88bc5c95634fdff1c698a8aafda2c4ec"
+      "fingerprint": "19553430c4512d3ef5bb8e19eb7ed0dd9d1219888c81b4acb02d05dc65304509"
     },
     "https://orchestrixlabs.com/reviews": {
       "fingerprint": "2b394a7ae3ca57d997dd06eed791b0fa835efdde1bcefa4c88c3ecb4ee024adb"
     },
     "https://orchestrixlabs.com/contact": {
-      "fingerprint": "5f3b6605bc2c4b279a83242dbc070ab96cbda0ca3493cceb314f5482a6cad1f5"
+      "fingerprint": "5eaa64625095ace8106df34d94d87d725f98317e72756969cb53c3cf78d7917c"
     },
     "https://orchestrixlabs.com/privacy-policy": {
-      "fingerprint": "1f60381c0ececcda396326903642aeef21b9a35be6a0150ad1329535861b8c4f"
+      "fingerprint": "33415e25eec9353b3fb27275ab79ecbd4af856a2457e8bb56c6fce8118d8e062"
     }
   }
 }
