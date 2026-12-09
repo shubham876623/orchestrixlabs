@@ -116,7 +116,11 @@ function applyPageSeo(html, page, siteUrl, markup, headScripts) {
   let out = html
   out = replaceTitle(out, fullTitle)
   out = replaceOrInsertMeta(out, { attr: 'name', key: 'description', content: page.description })
-  out = replaceOrInsertMeta(out, { attr: 'name', key: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' })
+  out = replaceOrInsertMeta(out, {
+    attr: 'name',
+    key: 'robots',
+    content: page.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+  })
   out = replaceCanonical(out, fullUrl)
   out = replaceOrInsertMeta(out, { attr: 'property', key: 'og:title', content: fullTitle })
   out = replaceOrInsertMeta(out, { attr: 'property', key: 'og:description', content: page.description })
@@ -148,10 +152,16 @@ async function loadPages() {
   const caseStudies = (approvedMod.APPROVED_PUBLIC_PROJECTS || [])
     .filter((p) => p.publicationApproved === true && p.hasCaseStudy === true && p.slug)
     .map((p) => seoMod.caseStudySeoPage(p))
+  // Approved card-only projects: real HTML with noindex in the first response (matches
+  // PortfolioCaseStudy.jsx), so crawlers never see the homepage title/canonical for them.
+  // Drafts and unapproved rows are never written, so their URLs return a real 404.
+  const cardOnly = (approvedMod.APPROVED_PUBLIC_PROJECTS || [])
+    .filter((p) => p.publicationApproved === true && p.hasCaseStudy !== true && p.slug)
+    .map((p) => ({ ...seoMod.caseStudySeoPage(p), title: `${p.title} — Portfolio`, noindex: true }))
 
   return {
     siteUrl: siteMod.SITE.url,
-    pages: [...staticPages, ...caseStudies],
+    pages: [...staticPages, ...caseStudies, ...cardOnly],
   }
 }
 
@@ -162,7 +172,11 @@ async function main() {
   }
 
   const template = existsSync(shellPath) ? readFileSync(shellPath, 'utf8') : readFileSync(indexPath, 'utf8')
-  writeFileSync(shellPath, template, 'utf8')
+  // The SPA shell only serves private routes (/dashboard, /staff): never indexable, no
+  // homepage canonical. Pages built from the template set their own robots and canonical.
+  let shell = replaceOrInsertMeta(template, { attr: 'name', key: 'robots', content: 'noindex, nofollow' })
+  shell = shell.replace(/\s*<link[^>]*rel=["']canonical["'][^>]*>/i, '')
+  writeFileSync(shellPath, shell, 'utf8')
   const { siteUrl, pages } = await loadPages()
 
   if (!existsSync(ssrEntry)) {

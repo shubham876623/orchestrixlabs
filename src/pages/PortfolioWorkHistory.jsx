@@ -307,11 +307,11 @@ function ProjectDetailModal({ project, onClose }) {
           {/* Footer buttons */}
           <div className="p-6 sm:p-8 border-t border-border flex flex-col sm:flex-row gap-3">
             {project.live_url && (
-              <a href={project.live_url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-border text-navy-body hover:text-navy-primary hover:border-border text-sm font-medium transition-all">
+              <a href={project.live_url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-border text-navy-body hover:text-navy-primary hover:border-border text-sm font-medium transition-colors">
                 <FiGlobe size={14} /> View Live Project
               </a>
             )}
-            <a href={project.upwork_url || UPWORK_PROFILE} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-[#14a800]/40 text-[#14a800] hover:bg-[#14a800]/10 text-sm font-medium transition-all">
+            <a href={project.upwork_url || UPWORK_PROFILE} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-border text-navy-primary hover:bg-paper-subtle text-sm font-medium transition-colors">
               <SiUpwork size={14} /> View on Upwork
             </a>
             <Link to="/contact" onClick={onClose} className="btn-primary justify-center flex-1 sm:flex-none">
@@ -394,7 +394,7 @@ function JobRow({ project, onClick }) {
               href={project.upwork_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#14a800]/30 text-[#14a800] hover:bg-[#14a800]/10 hover:border-[#14a800]/50 text-xs font-medium transition-all"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-border text-navy-primary hover:bg-paper-subtle hover:border-border text-xs font-medium transition-colors"
             >
               <SiUpwork size={12} /> View on Upwork
             </a>
@@ -403,14 +403,14 @@ function JobRow({ project, onClick }) {
               href={UPWORK_PROFILE}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#14a800]/30 text-[#14a800] hover:bg-[#14a800]/10 hover:border-[#14a800]/50 text-xs font-medium transition-all"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-border text-navy-primary hover:bg-paper-subtle hover:border-border text-xs font-medium transition-colors"
             >
               <SiUpwork size={12} /> View on Upwork
             </a>
           )}
           <Link
             to="/contact"
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cyan-subtle border border-cyan-accent text-cyan-hover hover:bg-cyan-subtle text-xs font-medium transition-all"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cyan-subtle border border-cyan-accent text-cyan-hover hover:bg-cyan-subtle text-xs font-medium transition-colors"
           >
             <FiArrowRight size={12} /> Build Something Similar
           </Link>
@@ -562,7 +562,7 @@ export default function PortfolioWorkHistory() {
             {insightBadges.map(badge => (
               <span
                 key={badge.label}
-                className="px-3 py-1.5 rounded-full bg-paper-subtle border border-border text-navy-body text-xs sm:text-sm font-medium hover:border-cyan-accent hover:bg-cyan-subtle transition-all cursor-default"
+                className="px-3 py-1.5 rounded-full bg-paper-subtle border border-border text-navy-body text-xs sm:text-sm font-medium hover:border-cyan-accent hover:bg-cyan-subtle transition-colors cursor-default"
               >
                 {badge.label} <span className="text-cyan-hover font-bold ml-1">{badge.count}</span>
               </span>
@@ -578,7 +578,7 @@ export default function PortfolioWorkHistory() {
           <div className="flex items-center gap-0 border-b border-border mb-0">
             <button
               onClick={() => { setStatusFilter('completed'); setCurrentPage(1) }}
-              className={`px-5 py-3 text-sm font-semibold transition-all border-b-2 ${
+              className={`px-5 py-3 text-sm font-semibold transition-colors border-b-2 ${
                 statusFilter === 'completed'
                   ? 'text-navy-primary border-cyan-accent'
                   : 'text-navy-muted border-transparent hover:text-navy-primary'
@@ -588,7 +588,7 @@ export default function PortfolioWorkHistory() {
             </button>
             <button
               onClick={() => { setStatusFilter('in_progress'); setCurrentPage(1) }}
-              className={`px-5 py-3 text-sm font-semibold transition-all border-b-2 ${
+              className={`px-5 py-3 text-sm font-semibold transition-colors border-b-2 ${
                 statusFilter === 'in_progress'
                   ? 'text-navy-primary border-cyan-accent'
                   : 'text-navy-muted border-transparent hover:text-navy-primary'
@@ -626,7 +626,7 @@ export default function PortfolioWorkHistory() {
                   <button
                     key={cat}
                     onClick={() => { setCategoryFilter(cat); setCurrentPage(1) }}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                       categoryFilter === cat
                         ? 'bg-cyan-subtle border border-cyan-accent text-cyan-hover'
                         : 'bg-paper-subtle border border-border text-navy-secondary hover:text-navy-primary hover:border-border'
@@ -673,7 +673,7 @@ export default function PortfolioWorkHistory() {
               <button
                 onClick={() => { setCurrentPage(p => Math.max(1, p - 1)); window.scrollTo({ top: 400, behavior: 'smooth' }) }}
                 disabled={currentPage === 1}
-                className="px-3 py-2 rounded-lg border border-border text-sm text-navy-secondary hover:text-navy-primary hover:border-border disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                className="px-3 py-2 rounded-lg border border-border text-sm text-navy-secondary hover:text-navy-primary hover:border-border disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
               >
                 Previous
               </button>
@@ -681,7 +681,7 @@ export default function PortfolioWorkHistory() {
                 <button
                   key={page}
                   onClick={() => { setCurrentPage(page); window.scrollTo({ top: 400, behavior: 'smooth' }) }}
-                  className={`w-9 h-9 rounded-lg text-sm font-medium transition-all ${
+                  className={`w-9 h-9 rounded-lg text-sm font-medium transition-colors ${
                     page === currentPage
                       ? 'bg-cyan-subtle border border-cyan-accent text-cyan-hover'
                       : 'border border-border text-navy-muted hover:text-navy-primary hover:border-border'
@@ -693,7 +693,7 @@ export default function PortfolioWorkHistory() {
               <button
                 onClick={() => { setCurrentPage(p => Math.min(totalPages, p + 1)); window.scrollTo({ top: 400, behavior: 'smooth' }) }}
                 disabled={currentPage === totalPages}
-                className="px-3 py-2 rounded-lg border border-border text-sm text-navy-secondary hover:text-navy-primary hover:border-border disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                className="px-3 py-2 rounded-lg border border-border text-sm text-navy-secondary hover:text-navy-primary hover:border-border disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
               >
                 Next
               </button>
@@ -706,7 +706,7 @@ export default function PortfolioWorkHistory() {
               href={UPWORK_PROFILE}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-[#14a800]/40 text-[#14a800] hover:bg-[#14a800]/10 hover:border-[#14a800]/70 text-sm font-semibold transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-border text-navy-primary hover:bg-paper-subtle hover:border-border text-sm font-semibold transition-colors"
             >
               <SiUpwork size={16} /> View full profile on Upwork
             </a>
@@ -727,7 +727,7 @@ export default function PortfolioWorkHistory() {
               { v: `${SITE.founderExperienceYears}+ yrs`, l: 'Founder Engineering Experience' },
             ].map(({ v, l }) => (
               <div key={l}>
-                <div className="text-3xl font-black gradient-text mb-1">{v}</div>
+                <div className="text-3xl font-semibold gradient-text mb-1">{v}</div>
                 <p className="text-navy-muted text-sm">{l}</p>
               </div>
             ))}

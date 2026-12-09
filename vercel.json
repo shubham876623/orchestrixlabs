@@ -5,10 +5,13 @@
     { "source": "/dashboard", "destination": "/app-shell.html" },
     { "source": "/dashboard/:path*", "destination": "/app-shell.html" },
     { "source": "/staff", "destination": "/app-shell.html" },
-    { "source": "/staff/:path*", "destination": "/app-shell.html" },
-    { "source": "/portfolio/:slug", "destination": "/app-shell.html" }
+    { "source": "/staff/:path*", "destination": "/app-shell.html" }
   ],
   "headers": [
+    {
+      "source": "/(dashboard|staff|app-shell.html)(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
     {
       "source": "/api/(.*)",
       "headers": [

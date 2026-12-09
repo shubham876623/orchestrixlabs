@@ -81,7 +81,7 @@ export default function ProjectMedia({ project, className = 'aspect-[16/10]' }) 
                 onClick={() => go(i)}
                 aria-label={`Show screenshot ${i + 1}`}
                 aria-current={i === index}
-                className={`h-1.5 rounded-full transition-all ${i === index ? 'w-5 bg-white' : 'w-1.5 bg-white/60'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent`}
+                className={`h-1.5 rounded-full transition-colors ${i === index ? 'w-5 bg-white' : 'w-1.5 bg-white/60'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent`}
               />
             ))}
           </div>

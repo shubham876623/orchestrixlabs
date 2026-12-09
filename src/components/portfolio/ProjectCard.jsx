@@ -66,7 +66,7 @@ export default function ProjectCard({ project, variant = 'grid' }) {
   return (
     <article
       className={[
-        'group flex h-full flex-col overflow-hidden border transition-all duration-300',
+        'group flex h-full flex-col overflow-hidden border transition-colors duration-300',
         'border-slate-200/90 bg-white ',
         featured
           ? 'rounded-none sm:rounded-sm md:flex-row md:items-stretch md:border-l-2 md:border-l-cyan-600/50 '
@@ -84,7 +84,7 @@ export default function ProjectCard({ project, variant = 'grid' }) {
           <img
             src={project.images[0]}
             alt=""
-            className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] ${
+            className={`w-full object-cover transition-transform duration-500 ${
               featured ? 'h-56 md:h-full' : 'h-44 sm:h-48'
             }`}
             loading="lazy"

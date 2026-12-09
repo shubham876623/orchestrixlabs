@@ -9,7 +9,7 @@ import SEOHead from '../components/SEOHead'
 import { getSeoPage } from '../lib/seoPages'
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 32 },
+  hidden: { opacity: 1, y: 0 },
   visible: (i = 0) => ({
     opacity: 1, y: 0,
     transition: { duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] },
@@ -108,7 +108,7 @@ export default function Reviews() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-navy-primary mb-5"
+            className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-tight text-navy-primary mb-5"
           >
             Trusted by clients{' '}
             <span className="gradient-text">worldwide</span>
@@ -129,11 +129,11 @@ export default function Reviews() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="flex flex-wrap items-center justify-center gap-4 mb-10"
           >
-            <div className="flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-[#14a800]/10 border border-[#14a800]/25">
+            <div className="flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-paper-elevated border border-border">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="#14a800">
                 <path d="M11.5 2C6.26 2 2 6.26 2 11.5S6.26 21 11.5 21 21 16.74 21 11.5 16.74 2 11.5 2zm-2 15.5-4-4 1.41-1.41L9.5 14.67l7.59-7.59L18.5 8.5l-9 9z"/>
               </svg>
-              <span className="text-[#14a800] font-bold text-sm">Top Rated</span>
+              <span className="text-navy-primary font-bold text-sm">Top Rated</span>
             </div>
             <div className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-cyan-subtle border border-cyan-accent">
               <FiCheckCircle className="text-cyan-hover" size={16} />
@@ -219,7 +219,7 @@ export default function Reviews() {
                 href="https://www.upwork.com/agencies/1464061503601672192/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-[#14a800]/10 border border-[#14a800]/30 text-[#14a800] font-semibold text-sm hover:bg-[#14a800]/20 transition-all duration-200"
+                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-paper-elevated border border-border text-navy-primary font-semibold text-sm hover:bg-paper-subtle transition-colors duration-200"
               >
                 <SiUpwork size={16} />
                 View client reviews on Upwork

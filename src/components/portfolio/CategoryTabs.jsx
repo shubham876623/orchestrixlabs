@@ -49,7 +49,7 @@ export default function CategoryTabs({ categories, active, counts, onChange }) {
               onClick={() => onChange(category)}
               onKeyDown={(e) => onKeyDown(e, index)}
               className={[
-                'min-h-[44px] shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200',
+                'min-h-[44px] shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-200',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white ',
                 disabled
                   ? 'cursor-not-allowed border-slate-200 text-navy-secondary '
