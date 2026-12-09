@@ -1,11 +1,11 @@
 {
   "version": 1,
   "host": "orchestrixlabs.com",
-  "updatedAt": "2026-12-08T15:21:52.139Z",
+  "updatedAt": "2026-12-09T05:51:52.795Z",
   "lastResponse": {
     "status": 200,
-    "at": "2026-12-08T15:21:52.139Z",
-    "count": 18
+    "at": "2026-12-09T05:51:52.795Z",
+    "count": 4
   },
   "entries": {
     "https://orchestrixlabs.com/": {
@@ -54,10 +54,10 @@
       "fingerprint": "b01e6a1407753c29698a21f1b754930da78e35c196fc3a2815051c635f93c83a"
     },
     "https://orchestrixlabs.com/portfolio": {
-      "fingerprint": "67137041cad2d67aea0c130ca176018a4465ca262f594c601a468ced70d7592a"
+      "fingerprint": "cefa79e20bf5bc43d6df987e2f13fd98881cd9170a73164dbe96a902b355e5ea"
     },
     "https://orchestrixlabs.com/work-history": {
-      "fingerprint": "8b66f1f77aa6f94f62b9f0efb7e1f25084e36893245ce66bd0be0796f6db331c"
+      "fingerprint": "51bd26c50a2cdd7f78f7f909bd2c3057bce405a62c60280a853baea2c496b897"
     },
     "https://orchestrixlabs.com/portfolio/ai-estimating-field-ops": {
       "fingerprint": "c8c74d47a9e25891e9a6960a2882e9e056e3f122e7dffa3c230bd507c8c12ab9"
@@ -90,10 +90,10 @@
       "fingerprint": "97c85f824f235d890bc05b9b2f6b56d6d57eb0ea8c4dd45ae410ddc6a568488e"
     },
     "https://orchestrixlabs.com/about": {
-      "fingerprint": "19553430c4512d3ef5bb8e19eb7ed0dd9d1219888c81b4acb02d05dc65304509"
+      "fingerprint": "919b807bfed2e79991182c6d75a61a38d91b5d68bc4f5dc3ee94a1577f165fe6"
     },
     "https://orchestrixlabs.com/reviews": {
-      "fingerprint": "2b394a7ae3ca57d997dd06eed791b0fa835efdde1bcefa4c88c3ecb4ee024adb"
+      "fingerprint": "424ce8b50960f7e97207a4ee30f576045f715ac4209fd3122a9701a4181ef141"
     },
     "https://orchestrixlabs.com/contact": {
       "fingerprint": "5eaa64625095ace8106df34d94d87d725f98317e72756969cb53c3cf78d7917c"
